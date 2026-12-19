@@ -195,7 +195,7 @@
 </script>
 
 <script>
-/* Polaroids: 3 s after load they drop in and land beside the glass; 2 s after
+/* Polaroids: 0.5 s after load they drop in and land beside the glass; 2 s after
    landing they shrink into a small button in the bottom-right corner. Clicking
    the button grows them back along the same path, leaving a dotted button in
    the corner that tucks them away again. */
@@ -271,7 +271,7 @@
   addEventListener("resize", layout);
   min.tabIndex = -1; min.setAttribute("aria-hidden", "true");
 
-  const start = () => { layout(); setTimeout(drop, 3000); };
+  const start = () => { layout(); setTimeout(drop, 500); };
   Promise.all([...pol.querySelectorAll("img")].map((im) => im.decode().catch(() => {}))).then(start);
 })();
 </script>
