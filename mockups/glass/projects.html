@@ -230,6 +230,8 @@
       radial-gradient(50% 40% at 85% 0%, rgba(255,255,255,0.85), transparent 70%),
       linear-gradient(180deg, #dceafc, #d7e7fa 70%, #cfe1f8);
   }
+  [hidden] { display: none !important; }
+  .cta.soon { cursor: default; opacity: .6; box-shadow: none; }
   .section { display: grid; grid-template-columns: 22vw 1fr; gap: 3vw; margin-bottom: 14vh; }
   .section > h3 { font-size: clamp(26px, 2.3vw, 36px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
 
@@ -381,7 +383,7 @@
 
   <section class="intro">
     <h1>My work</h1>
-    <p class="sub">Five things I've built, most important first. Open one to see what it does, how it works and what it's made with.</p>
+    <p class="sub">Six things I've worked on, most important first. Open one to see what it does, how it works and what it's made with.</p>
   </section>
 
   <section class="list" id="list"></section>
@@ -398,7 +400,7 @@
         <button class="pill" id="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All work</button>
         <span class="bar-name" id="barName"></span>
         <div class="pager">
-          <span class="count" id="count">1 of 5</span>
+          <span class="count" id="count">1 of 6</span>
           <button class="pill" id="prev" aria-label="Previous project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button class="pill" id="next" aria-label="Next project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
@@ -454,6 +456,20 @@
 // ---------------------------------------------------------------- content
 // Copy is drawn from the current site's project data. Anything marked tbd is a placeholder.
 const PROJECTS = [
+  {
+    id: "raiven", name: "Raiven", tagline: "AI-native commercial real estate", hue: -95,
+    status: "In stealth", year: null, role: "Software engineer",
+    lede: "A management platform for commercial real estate, built AI-native to make deals much faster to process.",
+    measures: null,
+    prose: [
+      "Raiven is an AI-native management platform for commercial real estate. It builds the tools, infrastructure and data processes that a commercial real estate deal depends on, so firms can process deals much, much faster.",
+      "Raiven is in stealth for now, and its website is coming soon. We're building relationships with commercial real estate firms, and the product ships in the first quarter of 2027.",
+    ],
+    flow: null,                // no detail on how it works yet
+    concepts: ["AI-native software", "Commercial real estate", "Data infrastructure"],
+    stack: null,
+    primary: ["Website coming soon", null],   // in stealth: no link yet
+  },
   {
     id: "matrix", name: "Matrix", tagline: "The AI that never forgets", hue: 0,
     status: "Private beta", year: null, role: null,
@@ -601,10 +617,13 @@ function fill(i) {
   $("dName").textContent = p.name;
   $("dTagline").textContent = p.tagline;
   $("dLede").textContent = p.lede;
-  const ext = p.primary[1].startsWith("http");
+  const ext = p.primary && p.primary[1] && p.primary[1].startsWith("http");
   $("dActions").innerHTML =
-    `<a class="cta" href="${esc(p.primary[1])}" ${ext ? 'target="_blank" rel="noopener"' : ""}>${esc(p.primary[0])} ${ext ? ICON.ext : ICON.right}</a>` +
-    `<a class="cta ghost" href="#how" data-jump="how">How it works ${ICON.down}</a>`;
+    (p.primary && !p.primary[1] ? `<span class="cta soon" aria-disabled="true">${esc(p.primary[0])}</span>` :
+     p.primary ? `<a class="cta" href="${esc(p.primary[1])}" ${ext ? 'target="_blank" rel="noopener"' : ""}>${esc(p.primary[0])} ${ext ? ICON.ext : ICON.right}</a>` : "") +
+    (p.flow ? `<a class="cta ghost" href="#how" data-jump="how">How it works ${ICON.down}</a>` : "");
+  $("dActions").hidden = !p.primary && !p.flow;
+  $("how").hidden = !p.flow;
   const meta = [
     ["Status", p.status],
     ["Year", p.year, "Year"],
@@ -616,7 +635,7 @@ function fill(i) {
   $("dGrid").classList.toggle("solo", !p.measures);
   $("dMeasures").innerHTML = (p.measures || []).map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
   $("dProse").innerHTML = p.prose.map((t) => `<p>${esc(t)}</p>`).join("");
-  $("dFlow").innerHTML = p.flow.map(([h, t]) => `<li><h4>${esc(h)}</h4><p>${esc(t)}</p></li>`).join("");
+  $("dFlow").innerHTML = (p.flow || []).map(([h, t]) => `<li><h4>${esc(h)}</h4><p>${esc(t)}</p></li>`).join("");
   $("dChips").innerHTML =
     `<div><h4>Concepts</h4><p>${p.concepts.map(esc).join(", ")}</p></div>` +
     (p.stack ? `<div><h4>Stack</h4><p>${p.stack.map(esc).join(", ")}</p></div>` : "");
