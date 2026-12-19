@@ -107,6 +107,56 @@
   }
   .cta:hover { transform: translateY(-2px); }
 
+
+  /* ---------- Polaroids: drop in, then tuck into a corner button ---------- */
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .polaroids {
+    position: absolute; z-index: 2;   /* under the grain, like the rest of the art */
+    left: 0; top: 0;                  /* placed by JS, relative to the sphere */
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; border: 0; background: none; font: inherit; cursor: default;
+    transform-origin: 0 0;
+    transition: transform 500ms var(--ease-in-out);
+    visibility: hidden;
+  }
+  .polaroids.ready { visibility: visible; }
+  .polaroids.mini { cursor: pointer; }
+  .polaroids:focus-visible { outline: none; }
+  .polaroids.mini:focus-visible .photo { outline: 2px solid #fff; outline-offset: 2px; }
+  .photo {
+    display: block; flex: none;
+    background: #fff; padding: 8px;
+    box-shadow: 0 22px 44px rgba(7, 15, 42, 0.38), 0 4px 10px rgba(7, 15, 42, 0.18);
+  }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo.child  { position: relative; z-index: 1; width: 38%; margin-right: -4%; transform: rotate(-2deg); }
+  .photo.formal { width: 51%; transform: rotate(2deg); }
+
+  /* left behind in the corner while the photos are open: click to tuck them away */
+  .pol-min {
+    position: absolute; z-index: 6;
+    right: 28px; bottom: 28px;
+    display: grid; place-items: center;
+    border: 2px dotted rgba(150, 158, 175, 0.9); border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(225, 230, 240, 0.95);
+    cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .pol-min.show { opacity: 1; pointer-events: auto; transition-delay: 300ms; }
+  .pol-min svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) and (pointer: fine) {
+    .pol-min:hover { border-color: rgba(200, 206, 218, 0.95); background: rgba(255, 255, 255, 0.14); }
+  }
+  .pol-min:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polaroids { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -127,6 +177,15 @@
       <a class="cta" href="projects.html">See projects</a>
     </section>
 
+    <!-- the two photos from the old site -->
+    <button class="polaroids" id="pol" type="button" tabindex="-1" aria-label="Photos of Yafee">
+      <span class="photo child"><img src="photos/child.jpg" alt="Yafee as a kid" /></span>
+      <span class="photo formal"><img src="photos/formal.jpg" alt="Yafee dressed up" /></span>
+    </button>
+    <button class="pol-min" id="polMin" type="button" aria-label="Tuck the photos away">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 9v7H9"/></svg>
+    </button>
+
   </main>
 
 <script src="sphere.js"></script>
@@ -134,6 +193,80 @@
   const art = SphereArt.create(document.getElementById("art"));
   if (!art) document.getElementById("art").remove();
   else window.__probe = (sph, pts) => art.probe(sph, pts);
+</script>
+
+<script>
+/* Polaroids: 3 s after load they drop in and land beside the glass; 2 s after
+   landing they shrink into a small button in the bottom-right corner. Clicking
+   the button grows them back along the same path, leaving a dotted button in
+   the corner that tucks them away again. */
+(() => {
+  const pol = document.getElementById("pol");
+  const min = document.getElementById("polMin");
+  const hero = document.getElementById("hero");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MINI_W = 76, EDGE = 28;            // corner button: width, gap to the edges
+  let state = "waiting";                    // waiting → open → mini ⇄ open
+
+  // Place the cluster where it lands, in the sphere's own units (R), so it keeps
+  // its spot relative to the glass at any window size (same layout as sphere.js).
+  function layout() {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    const R = Math.min(0.336 * H, 0.2 * W), cx = W - 1.27 * R, cy = 0.49 * H;
+    const w = 1.45 * R;
+    pol.style.width = w + "px";
+    const h = pol.offsetHeight;
+    const x = cx - 0.54 * R - w / 2, y = cy + 0.22 * R - h / 2;
+    pol.style.left = x + "px"; pol.style.top = y + "px";
+    // the corner button: the same cluster, scaled down to MINI_W wide
+    const k = MINI_W / w;
+    const tx = W - EDGE - w * k - x, ty = H - EDGE - h * k - y;
+    pol.style.setProperty("--mini", `translate(${tx}px, ${ty}px) scale(${k})`);
+    min.style.width = MINI_W + "px"; min.style.height = h * k + "px";
+    if (state === "mini") pol.style.transform = "var(--mini)";
+  }
+
+  function setMini(on) {
+    state = on ? "mini" : "open";
+    pol.classList.toggle("mini", on);
+    pol.tabIndex = on ? 0 : -1;
+    pol.setAttribute("aria-label", on ? "Show photos of Yafee" : "Photos of Yafee");
+    pol.style.transform = on ? "var(--mini)" : "";
+    if (reduce) pol.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+    min.classList.toggle("show", !on);
+    min.setAttribute("aria-hidden", on ? "true" : "false");
+    min.tabIndex = on ? -1 : 0;
+  }
+
+  // Drop: each print falls from above the screen and settles at its resting tilt.
+  // The back print lands first, the front one 80 ms later.
+  function drop() {
+    pol.classList.add("ready");
+    state = "open";
+    const prints = [pol.querySelector(".formal"), pol.querySelector(".child")];
+    const done = prints.map((el, i) => {
+      const rest = getComputedStyle(el).transform;          // its resting tilt
+      const lift = el.getBoundingClientRect().bottom + 40;  // fully above the viewport
+      const tilt = i ? -9 : 8;
+      const frames = reduce
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ transform: `translateY(${-lift}px) rotate(${tilt}deg)` }, { transform: rest }];
+      return el.animate(frames, {
+        duration: reduce ? 300 : 900, delay: i * 80,
+        easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards",
+      }).finished;
+    });
+    Promise.all(done).then(() => setTimeout(() => { if (state === "open" && !min.classList.contains("show")) setMini(true); }, 2000));
+  }
+
+  pol.addEventListener("click", () => { if (state === "mini") setMini(false); });
+  min.addEventListener("click", () => { if (state === "open") setMini(true); });
+  addEventListener("resize", layout);
+  min.tabIndex = -1; min.setAttribute("aria-hidden", "true");
+
+  const start = () => { layout(); setTimeout(drop, 3000); };
+  Promise.all([...pol.querySelectorAll("img")].map((im) => im.decode().catch(() => {}))).then(start);
+})();
 </script>
 </body>
 </html>
