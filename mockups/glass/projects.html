@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mockup — projects</title>
+<title>Projects (mockup)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
@@ -69,60 +69,40 @@
   /* ---------- Intro ---------- */
   .intro {
     position: relative;
-    padding: 5vh var(--pad) 7vh;
-    min-height: 44vh;
-  }
-  .eyebrow {
-    font-size: 12px; font-weight: 600;
-    letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--ink-soft);
+    padding: 6vh var(--pad) 8vh;
   }
   .intro h1 {
-    margin-top: 2.2vh;
     font-size: clamp(52px, 6.4vw, 108px);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    color: #070f2a;
+    line-height: 0.98; letter-spacing: -0.035em;
+    font-weight: 600; color: #070f2a;
   }
-  .light { display: block; font-weight: 300; }
-  .bold  { display: block; font-weight: 700; font-style: italic; letter-spacing: -0.03em; }
   .intro .sub {
-    margin-top: 3vh; max-width: 38vw;
-    font-size: clamp(15px, 1.22vw, 19px); line-height: 1.5; font-weight: 500;
+    margin-top: 3vh; max-width: 36rem;
+    font-size: clamp(16px, 1.22vw, 19px); line-height: 1.5; font-weight: 500;
     color: var(--ink-2);
   }
+  .icon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
   /* ---------- Project tiles ---------- */
   .list {
     padding: 0 var(--pad) 14vh;
     display: flex; flex-direction: column; gap: 14px;
   }
   .tile {
-    --accent: hsl(346 85% 66%);
     position: relative; overflow: hidden;
     display: grid;
-    grid-template-columns: 68px minmax(240px, 1.4fr) minmax(220px, 1.3fr) minmax(170px, 0.9fr) 92px;
-    align-items: center;
-    height: 128px;
-    padding-left: 30px;
+    grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.5fr) 92px;
+    align-items: center; gap: 3vw;
+    min-height: 128px;
+    padding: 22px 0 22px 36px;
     border-radius: 20px;
-    background: var(--glass);
     border: 1px solid var(--glass-line);
-    backdrop-filter: blur(18px) saturate(1.3);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 12px 40px rgba(25, 45, 110, 0.08);
-    transition: transform .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
+    box-shadow: 0 12px 40px rgba(25, 45, 110, 0.08);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     width: 100%;
   }
-  .tile:hover, .tile:focus-visible {
-    transform: translateY(-2px);
-    background: var(--glass-hi);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 50px rgba(25, 45, 110, 0.14);
-    outline: none;
-  }
-  .tile .idx {
-    font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
-    color: var(--ink-soft);
-  }
+  .tile:hover { transform: translateY(-2px); box-shadow: 0 18px 50px rgba(25, 45, 110, 0.14); }
+  .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .tile .name {
     display: block;
     font-size: clamp(30px, 2.6vw, 42px); font-weight: 600;
@@ -130,42 +110,24 @@
   }
   .tile .tagline {
     display: block; margin-top: 8px;
-    font-size: clamp(14px, 1.1vw, 17px); font-style: italic; font-weight: 600;
-    color: var(--ink-2); opacity: 0.8;
+    font-size: clamp(14px, 1.1vw, 17px); font-weight: 500;
+    color: var(--ink-soft);
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
-    padding: 6px 11px; border-radius: 999px;
-    border: 1px solid rgba(11, 22, 51, 0.16);
+  .tile .desc {
+    max-width: 52ch;
+    font-size: clamp(14px, 1.05vw, 16px); line-height: 1.5; font-weight: 500;
     color: var(--ink-2);
-    background: rgba(255, 255, 255, 0.35);
-    white-space: nowrap;
-  }
-  .chip.fill {
-    border-color: transparent;
-    background: color-mix(in srgb, var(--accent) 18%, white);
-    color: color-mix(in srgb, var(--accent) 45%, #0b1633);
-  }
-  .tile .stat b {
-    display: block;
-    font-size: clamp(26px, 2.1vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1;
-  }
-  .tile .stat small {
-    display: block; margin-top: 6px;
-    font-size: 13px; font-weight: 500; color: var(--ink-soft); line-height: 1.3;
-    max-width: 180px;
   }
   .tile .open {
     justify-self: end; margin-right: 24px;
     width: 44px; height: 44px; border-radius: 50%;
     display: grid; place-items: center;
-    background: rgba(255, 255, 255, 0.78);
-    box-shadow: 0 6px 18px rgba(25, 45, 110, 0.18);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 18px rgba(25, 45, 110, 0.16);
     font-size: 18px;
-    transition: transform .35s var(--ease), background .35s var(--ease);
+    transition: transform .35s var(--ease);
   }
-  .tile:hover .open { transform: rotate(-90deg); background: #fff; }
+  .tile:hover .open { transform: translateY(3px); }
 
   /* ---------- Expanded case study ---------- */
   .detail {
@@ -184,6 +146,7 @@
       linear-gradient(180deg, #ecf5fe, #e1eefc);
   }
   .d-hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5vw; align-items: center; }
+  .d-hero-grid.solo { grid-template-columns: minmax(0, 54rem); }
   .d-bar {
     position: sticky; top: 0; z-index: 10;
     height: 0;  /* overlays the hero; becomes glass once scrolled */
@@ -211,22 +174,24 @@
   }
   .pill:hover { background: #fff; }
   .pager { display: flex; align-items: center; gap: 10px; }
-  .pager .count { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-soft); margin-right: 6px; }
+  .pager .count { font-size: 14px; font-weight: 500; color: var(--ink-soft); margin-right: 6px; font-variant-numeric: tabular-nums; }
   .pager .pill { width: 42px; padding: 0; justify-content: center; }
-  .d-bar .bar-name { font-weight: 700; font-style: italic; opacity: 0; transition: opacity .3s ease; }
+  .d-bar .bar-name { font-weight: 600; opacity: 0; transition: opacity .3s ease; }
   .detail.scrolled .bar-name { opacity: 1; }
 
   .d-copy { min-width: 0; }
-  .d-copy .eyebrow { color: rgba(11, 22, 51, 0.6); }
   .d-copy h2 {
-    margin-top: 2vh;
-    font-size: clamp(64px, 8.4vw, 140px); line-height: 0.95; letter-spacing: -0.045em;
-    color: #070f2a;
+    font-size: clamp(64px, 8vw, 132px); line-height: 0.95; letter-spacing: -0.04em;
+    font-weight: 600; color: #070f2a;
   }
-  .d-copy h2 .bold { font-size: 0.4em; letter-spacing: -0.02em; margin-top: 0.25em; }
+  .d-copy .tagline {
+    margin-top: 2.2vh;
+    font-size: clamp(22px, 2vw, 32px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2;
+    color: var(--ink-2);
+  }
   .d-copy .lede {
-    margin-top: 3.2vh; max-width: 44ch;
-    font-size: clamp(15px, 1.22vw, 19px); line-height: 1.5; font-weight: 500; color: var(--ink-2);
+    margin-top: 2.6vh; max-width: 44ch;
+    font-size: clamp(16px, 1.22vw, 19px); line-height: 1.5; font-weight: 500; color: var(--ink-2);
   }
   .actions { margin-top: 4vh; display: flex; gap: 12px; flex-wrap: wrap; }
   .cta {
@@ -235,14 +200,13 @@
     background: linear-gradient(180deg, #f8788e, var(--pink-deep));
     color: #fff; text-decoration: none;
     font-weight: 600; font-size: clamp(15px, 1.15vw, 17px);
-    box-shadow: 0 10px 28px rgba(224, 72, 102, 0.35), inset 0 1px 0 rgba(255,255,255,.35);
+    box-shadow: 0 8px 20px rgba(25, 45, 110, 0.16), inset 0 1px 0 rgba(255,255,255,.3);
     transition: transform .2s ease;
   }
   .cta:hover { transform: translateY(-2px); }
   .cta.ghost {
-    background: rgba(255, 255, 255, 0.55); color: var(--ink);
+    background: rgba(255, 255, 255, 0.6); color: var(--ink);
     border: 1px solid var(--glass-line); box-shadow: none;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
   .d-meta {
     margin-top: 9vh; padding-top: 3.4vh;
@@ -252,18 +216,12 @@
   }
   .d-meta > div { flex: none; white-space: nowrap; }
   .d-meta > div:last-child { flex: 1 1 auto; min-width: 0; white-space: normal; }
-  .d-meta .label {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-soft);
-  }
-  .d-meta .val { margin-top: 1.2vh; font-size: clamp(17px, 1.45vw, 23px); font-weight: 600; letter-spacing: -0.01em; }
+  .d-meta .label { font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+  .d-meta .val { margin-top: 6px; font-size: clamp(17px, 1.45vw, 23px); font-weight: 600; letter-spacing: -0.01em; }
   .tbd { opacity: 0.55; border-bottom: 1px dashed currentColor; }
 
-  .reveal { opacity: 0; transform: translateY(14px); }
-  .detail.shown .reveal { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s var(--ease); }
-  .detail.shown .reveal:nth-child(2) { transition-delay: .06s; }
-  .detail.shown .reveal:nth-child(3) { transition-delay: .12s; }
-  .detail.shown .reveal:nth-child(4) { transition-delay: .18s; }
-  .detail.shown .reveal:nth-child(5) { transition-delay: .24s; }
+  .reveal { opacity: 0; }
+  .detail.shown .reveal { opacity: 1; transition: opacity .5s ease; }
 
   .d-body {
     position: relative;
@@ -273,77 +231,45 @@
       linear-gradient(180deg, #dceafc, #d7e7fa 70%, #cfe1f8);
   }
   .section { display: grid; grid-template-columns: 22vw 1fr; gap: 3vw; margin-bottom: 14vh; }
-  .section > header .num { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-soft); }
-  .section > header h3 {
-    margin-top: 10px;
-    font-size: clamp(28px, 2.6vw, 42px); letter-spacing: -0.03em; line-height: 1.02;
-  }
-  .section > header h3 .light, .section > header h3 .bold { display: block; }
+  .section > h3 { font-size: clamp(26px, 2.3vw, 36px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
 
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .stat-card {
-    padding: 28px 26px 26px;
-    border-radius: 20px;
-    background: var(--glass); border: 1px solid var(--glass-line);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 12px 40px rgba(25, 45, 110, 0.07);
-  }
-  .stat-card b {
+  /* measured results, only where the project has them */
+  .measures { display: grid; grid-template-columns: 1fr 1fr; gap: 5vh 3vw; }
+  .measures b {
     display: block;
-    font-size: clamp(38px, 3.6vw, 60px); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+    font-size: clamp(40px, 3.8vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
-  .stat-card b::after {
-    content: ""; display: block; width: 28px; height: 3px; border-radius: 2px;
-    margin-top: 16px; background: var(--accent);
-  }
-  .stat-card span { display: block; margin-top: 14px; font-size: 15px; line-height: 1.45; font-weight: 500; color: var(--ink-2); }
+  .measures span { display: block; margin-top: 10px; max-width: 26ch; font-size: 15px; line-height: 1.45; font-weight: 500; color: var(--ink-2); }
 
   .prose p {
-    max-width: 760px;
+    max-width: 68ch;
     font-size: clamp(17px, 1.3vw, 20px); line-height: 1.7; font-weight: 500; color: var(--ink-2);
   }
   .prose p + p { margin-top: 1.4em; }
-  .prose p:first-child { font-size: clamp(21px, 1.75vw, 27px); line-height: 1.5; color: var(--ink); font-weight: 500; }
+  .prose p:first-child { font-size: clamp(21px, 1.75vw, 27px); line-height: 1.5; color: var(--ink); }
 
-  .flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; counter-reset: step; }
-  .node {
-    position: relative;
-    padding: 22px 22px 24px;
-    margin-right: 26px;
-    border-radius: 18px;
-    background: var(--glass); border: 1px solid var(--glass-line);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  }
-  .node:last-child { margin-right: 0; }
-  .node::before {
-    counter-increment: step; content: counter(step, decimal-leading-zero);
-    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--accent);
-  }
-  .node:not(:last-child)::after {
-    content: "→"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%);
-    font-size: 16px; color: var(--ink-soft);
-  }
-  .node h4 { margin-top: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-  .node p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; font-weight: 500; color: var(--ink-soft); }
+  /* the pipeline, in order */
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4vh 2.6vw; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps li::before { content: counter(step); display: block; font-size: 14px; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .steps h4 { margin-top: 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .steps p { margin-top: 6px; font-size: 15px; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
 
-  .chip-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
-  .chip-groups .label { font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
-  .chip-groups .chip { font-size: 14px; padding: 9px 15px; }
+  .built { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .built h4 { font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+  .built p { margin-top: 8px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; font-weight: 500; }
 
   .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; height: 62vh; min-height: 420px; }
   .frame {
     position: relative; border-radius: 20px; overflow: hidden;
-    background:
-      repeating-linear-gradient(135deg, rgba(255,255,255,0.0) 0 14px, rgba(255,255,255,0.28) 14px 15px),
-      linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, #dfeafb), #c9dcf6);
     border: 1px solid var(--glass-line);
     display: grid; place-items: center;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft);
+    font-size: 15px; font-weight: 600;
   }
   .frame:first-child { grid-row: 1 / 3; }
 
-  .next { margin-top: 2vh; }
-  .next .eyebrow { margin-bottom: 14px; }
+  .next-label { font-size: clamp(20px, 1.6vw, 24px); font-weight: 600; margin-bottom: 18px; }
 
   @media (prefers-reduced-motion: reduce) {
     .tile, .tile .open, .reveal { transition: none !important; }
@@ -361,7 +287,7 @@
   @keyframes drift2 { to { transform: translate(6vw, -8vh) scale(0.92); } }
   @keyframes drift3 { to { transform: translate(10vw, -6vh) scale(1.08); } }
 
-  /* Tiles: glass tinted with the project's own colours, a gradient spine, gradient numbers */
+  /* Tiles: tinted with the project's own colours */
   .tile {
     background:
       radial-gradient(55% 160% at 100% 50%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 72%),
@@ -376,20 +302,6 @@
       radial-gradient(40% 130% at 70% -20%, color-mix(in srgb, var(--accent-3) 38%, transparent), transparent 70%),
       linear-gradient(90deg, rgba(255,255,255,0.78), rgba(255,255,255,0.5));
   }
-  .tile::before {
-    content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0;
-    background: linear-gradient(180deg, var(--accent-3), var(--accent), var(--accent-2));
-  }
-  .tile .open { background: rgba(255,255,255,0.85); }
-  .tile:hover .open {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-  }
-  .chip.fill {
-    background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 24%, white), color-mix(in srgb, var(--accent-3) 28%, white));
-    color: color-mix(in srgb, var(--accent-2) 60%, #0b1633);
-  }
-
   /* Deep-blue band: the bottom of the home page, used to close each page */
   .band {
     position: relative;
@@ -401,13 +313,13 @@
       radial-gradient(45% 60% at 10% 100%, rgba(122, 91, 208, 0.45), transparent 70%),
       linear-gradient(180deg, rgba(166, 198, 238, 0) 0%, #3f6dbd 28%, #1b3684 70%, #0c1f56 100%);
   }
-  .band .eyebrow { color: rgba(255,255,255,0.75); }
   .band-link {
-    display: inline-block; margin-top: 2.4vh;
+    display: inline-flex; align-items: center; gap: 0.3em;
     font-size: clamp(40px, 5vw, 84px); font-weight: 300; letter-spacing: -0.035em; line-height: 1;
     text-decoration: none; color: #fff;
   }
-  .band-link .bold-i { font-weight: 700; font-style: italic; }
+  .band-link .icon { width: 0.8em; height: 0.8em; stroke-width: 1.6; transition: transform .3s var(--ease); }
+  .band-link:hover .icon { transform: translateX(6px); }
   .band-foot {
     margin-top: 12vh; padding-top: 2.4vh;
     border-top: 1px solid rgba(255,255,255,0.18);
@@ -426,12 +338,6 @@
       linear-gradient(180deg, #edf5fe, #dceafc);
   }
   .d-meta { border-top-color: color-mix(in srgb, var(--accent-2) 25%, transparent); }
-  .stat-card {
-    background:
-      radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--accent-3) 22%, transparent), transparent 70%),
-      rgba(255, 255, 255, 0.55);
-  }
-  .stat-card b::after { background: linear-gradient(90deg, var(--accent-2), var(--accent)); width: 40px; }
   .d-body {
     background:
       radial-gradient(40% 30% at 100% 18%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
@@ -439,28 +345,15 @@
       radial-gradient(40% 25% at 95% 85%, color-mix(in srgb, var(--accent-3) 30%, transparent), transparent 70%),
       linear-gradient(180deg, #dceafc, #d7e7fa 70%, #cfe1f8);
   }
-  .node { overflow: hidden; }
-  .node > :first-child { margin-top: 10px; }
-  .node::before {
-    display: inline-grid; place-items: center;
-    width: 30px; height: 30px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff; letter-spacing: 0.04em;
-  }
-  .node { border-top: 0; box-shadow: inset 0 3px 0 0 color-mix(in srgb, var(--accent) 70%, var(--accent-2)); }
-  .node:not(:last-child)::after { color: var(--accent); }
-  .chip-groups .chip:not(.fill) { background: rgba(255,255,255,0.6); }
   .frame {
     background:
       repeating-linear-gradient(135deg, rgba(255,255,255,0.0) 0 14px, rgba(255,255,255,0.22) 14px 15px),
       radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%),
       radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 70%),
       linear-gradient(160deg, color-mix(in srgb, var(--accent-3) 50%, #e6eefc), #c9dcf6);
-    color: rgba(255,255,255,0.92);
-    text-shadow: 0 1px 8px rgba(10, 20, 60, 0.25);
   }
   .detail .next.band { margin: 0 calc(-1 * var(--pad)) -10vh; padding-bottom: 12vh; }
-  .detail .next.band .eyebrow { margin-bottom: 18px; }
+  .band .next-label { color: #fff; }
 
   .band .tile {
     background:
@@ -470,7 +363,6 @@
     box-shadow: 0 24px 60px rgba(5, 12, 45, 0.35);
     color: var(--ink);
   }
-  .band .tile .open { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
   .frame { color: #fff; text-shadow: 0 1px 12px rgba(10, 20, 60, 0.45); }
   @media (prefers-reduced-motion: reduce) { .blobs i { animation: none; } }
 </style>
@@ -489,16 +381,14 @@
   </nav>
 
   <section class="intro">
-    <div class="eyebrow">Selected work · 05</div>
-    <h1><span class="light">Selected</span><span class="bold">Work</span></h1>
-    <p class="sub">Five projects, flagship first. Open one for the whole story: what it does, how it works, and what it runs on.</p>
+    <h1>Projects</h1>
+    <p class="sub">Five things I've built, most important first. Open one to see what it does, how it works and what it's made with.</p>
   </section>
 
   <section class="list" id="list"></section>
 
   <footer class="band">
-    <div class="eyebrow">Want the full technical picture?</div>
-    <a class="band-link" href="#">Technical <span class="bold-i">directory</span> →</a>
+    <a class="band-link" href="#">Technical directory <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="band-foot"><span>© Yafee Khan</span><span>CS + Physics · Yale</span></div>
   </footer>
 
@@ -506,56 +396,56 @@
   <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dName">
     <div class="d-bar">
       <div class="d-bar-inner">
-        <button class="pill" id="close">← All projects</button>
+        <button class="pill" id="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</button>
         <span class="bar-name" id="barName"></span>
         <div class="pager">
-          <span class="count" id="count">01 / 05</span>
-          <button class="pill" id="prev" aria-label="Previous project">‹</button>
-          <button class="pill" id="next" aria-label="Next project">›</button>
+          <span class="count" id="count">1 of 5</span>
+          <button class="pill" id="prev" aria-label="Previous project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="pill" id="next" aria-label="Next project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
       </div>
     </div>
 
     <section class="d-hero">
-      <div class="d-hero-grid">
-      <div class="d-copy">
-        <div class="eyebrow reveal" id="dEyebrow"></div>
-        <h2 class="reveal" id="dName"></h2>
-        <p class="lede reveal" id="dLede"></p>
-        <div class="actions reveal" id="dActions"></div>
-      </div>
-      <div class="stats reveal" id="dStats"></div>
+      <div class="d-hero-grid" id="dGrid">
+        <div class="d-copy">
+          <h2 class="reveal" id="dName"></h2>
+          <p class="tagline reveal" id="dTagline"></p>
+          <p class="lede reveal" id="dLede"></p>
+          <div class="actions reveal" id="dActions"></div>
+        </div>
+        <div class="measures reveal" id="dMeasures"></div>
       </div>
       <div class="d-meta reveal" id="dMeta"></div>
     </section>
 
     <section class="d-body">
       <div class="section" id="overview">
-        <header><div class="num">01</div><h3><span class="light">The</span><span class="bold">Overview</span></h3></header>
+        <h3>Overview</h3>
         <div class="prose" id="dProse"></div>
       </div>
 
       <div class="section" id="how">
-        <header><div class="num">02</div><h3><span class="light">How it</span><span class="bold">Works</span></h3></header>
-        <div class="flow" id="dFlow"></div>
+        <h3>How it works</h3>
+        <ol class="steps" id="dFlow"></ol>
       </div>
 
       <div class="section" id="built">
-        <header><div class="num">03</div><h3><span class="light">Built</span><span class="bold">With</span></h3></header>
-        <div class="chip-groups" id="dChips"></div>
+        <h3>Built with</h3>
+        <div class="built" id="dChips"></div>
       </div>
 
       <div class="section">
-        <header><div class="num">04</div><h3><span class="light">In</span><span class="bold">Motion</span></h3></header>
+        <h3>Demo and screenshots</h3>
         <div class="gallery">
-          <div class="frame">Placeholder · demo video</div>
-          <div class="frame">Placeholder · screenshot</div>
-          <div class="frame">Placeholder · screenshot</div>
+          <div class="frame">Demo video (placeholder)</div>
+          <div class="frame">Screenshot (placeholder)</div>
+          <div class="frame">Screenshot (placeholder)</div>
         </div>
       </div>
 
       <div class="next band">
-        <div class="eyebrow">Next project</div>
+        <h3 class="next-label">Next project</h3>
         <div id="dNext"></div>
       </div>
     </section>
@@ -566,157 +456,134 @@
 // Copy is drawn from the current site's project data. Anything marked tbd is a placeholder.
 const PROJECTS = [
   {
-    id: "matrix", name: "Matrix", tagline: "the AI that never forgets", hue: 0,
-    rank: "Flagship", status: "Private beta", year: null, role: null,
-    tags: ["Personal AI", "Memory", "Invite-only"],
-    stat: ["∞", "memory across every conversation"],
-    lede: "An AI companion with truly infinite memory. It remembers your world, so you never start from scratch.",
-    stats: [
-      ["∞", "Memory that carries from one day to the next"],
-      ["0", "Times you have to repeat yourself"],
-      ["3", "Places it lives: your calendar, email and daily routine"],
-      ["Beta", "Live now, private and invite-only"],
-    ],
+    id: "matrix", name: "Matrix", tagline: "The AI that never forgets", hue: 0,
+    status: "Private beta", year: null, role: null,
+    lede: "An AI companion with infinite memory. It remembers what you tell it, so you never start from scratch.",
+    measures: null,
     prose: [
-      "An AI companion with truly infinite memory. Every conversation, every detail, every preference — Matrix weaves it into a living memory of your world that carries seamlessly from one day to the next. You never start from scratch, and you never repeat yourself.",
-      "Most assistants forget the moment you close the tab. Matrix doesn't. It quietly learns who you are, connects the dots across everything you've ever told it, and grows more useful the longer you use it — a second brain that actually remembers your life instead of resetting every session.",
-      "Wired into your calendar, email, and daily routine, it turns scattered context into something that finally feels like it knows you — anticipating what you need before you ask. Currently live in a private, invite-only beta.",
+      "An AI companion with infinite memory. Matrix keeps every conversation, detail and preference you share, and carries it from one day to the next. You never start from scratch, and you never repeat yourself.",
+      "Most assistants forget everything when you close the tab. Matrix learns who you are, links what you've told it across conversations, and gets more useful the longer you use it.",
+      "It connects to your calendar, email and daily routine, so it can bring up what you need before you ask. It's live now in a private, invite-only beta.",
     ],
     flow: [
       ["Talk", "Tell it anything, the way you'd tell a friend."],
-      ["Remember", "Every detail joins a living memory of your world."],
-      ["Connect", "It links the dots across everything you've shared."],
-      ["Anticipate", "It surfaces what you need before you ask."],
+      ["Remember", "It keeps every detail you share."],
+      ["Connect", "It links what you've said across conversations."],
+      ["Anticipate", "It brings up what you need before you ask."],
     ],
     concepts: ["Personal AI", "Long-term memory", "Assistants"],
     stack: null,               // flagship: sell, don't spec
     primary: ["Request an invite", "#"],
   },
   {
-    id: "veritas", name: "Veritas", tagline: "hallucination-proof research", hue: -32,
-    rank: "Tartan Hacks winner", status: "Winner · Tartan Hacks", year: null, role: null,
-    tags: ["LLM Pipelines", "Retrieval / RAG", "Claim Verification"],
-    stat: ["0", "hallucinated claims, every line sourced"],
+    id: "veritas", name: "Veritas", tagline: "Hallucination-proof research", hue: -32,
+    status: "Won Tartan Hacks", year: null, role: null,
     lede: "A literature-review engine where every sentence traces back to a real quote in a real paper.",
-    stats: [
-      ["0", "Hallucinated claims: every assertion links to its source"],
-      ["4", "Stages: extract, refine, verify, synthesize"],
-      ["2", "Outputs: a full literature review and an executive summary"],
-      ["MCP", "Server bridging the agent to academic databases"],
-    ],
+    measures: null,
     prose: [
-      "A literature-review engine built on one uncompromising rule: every sentence it writes must trace back to a real quote in a real paper. Veritas turns a research question into a fully-sourced review with zero hallucinated claims — each assertion links straight to the passage that backs it, surfaced in expandable source cards. Winner at Tartan Hacks.",
-      "Under the hood, a streaming FastAPI pipeline discovers candidate papers, ranks them with LLM relevance scoring, and then runs a multi-stage chain — quote extraction, quote refinement, claim verification, and synthesis — that emits both a full literature review and an executive summary. An MCP server bridges the agent to academic databases, and drag-and-dropped PDFs become the evidence base when you bring your own sources.",
+      "A literature-review engine with one rule: every sentence it writes has to trace back to a real quote in a real paper. You give Veritas a research question and get back a fully sourced review with zero hallucinated claims. Each claim links to the passage that supports it, shown in expandable source cards. It won Tartan Hacks.",
+      "A streaming FastAPI pipeline finds candidate papers and ranks them with LLM relevance scoring. It then extracts quotes, refines them, checks each claim against them, and writes up a full literature review plus an executive summary. An MCP server connects the agent to academic databases, and you can drag in your own PDFs to use as the sources instead.",
     ],
     flow: [
       ["Discover", "Find candidate papers, or use the PDFs you drop in."],
       ["Rank", "LLM relevance scoring sorts the evidence."],
-      ["Extract", "Pull the exact quotes that matter."],
-      ["Verify", "Refine quotes and check every claim against them."],
-      ["Synthesize", "Stream a sourced review and an executive summary."],
+      ["Extract", "Pull out the exact quotes that matter."],
+      ["Verify", "Refine the quotes and check every claim against them."],
+      ["Write up", "Stream a sourced review and an executive summary."],
     ],
-    concepts: ["Multi-Agent", "LLM Pipelines", "Retrieval / RAG", "NLP", "Claim Verification", "Full-Stack"],
-    stack: ["React", "Vite", "FastAPI", "Python", "LLM pipelines", "MCP"],
+    concepts: ["Multi-agent systems", "LLM pipelines", "Retrieval (RAG)", "NLP", "Claim verification", "Full-stack"],
+    stack: ["React", "Vite", "FastAPI", "Python", "MCP"],
     primary: ["View source", "https://github.com/yaf-coder/veritas"],
   },
   {
-    id: "simpyc", name: "SimpyC", tagline: "discrete-event simulation in C", hue: 38,
-    rank: "Systems", status: "Open source", year: null, role: null,
-    tags: ["Systems Programming", "Concurrency", "Performance"],
-    stat: ["21.9×", "faster than reference SimPy"],
-    lede: "SimPy's discrete-event core, rewritten from the ground up in pure C and hand-written assembly.",
-    stats: [
-      ["21.9×", "Faster than reference SimPy"],
-      ["15×", "Less peak memory"],
-      ["~18×", "Geometric-mean speedup across 15 primitives"],
-      ["~13", "Instructions per context switch, no syscalls"],
+    id: "simpyc", name: "SimpyC", tagline: "Discrete-event simulation in C", hue: 38,
+    status: "Open source", year: null, role: null,
+    lede: "SimPy's discrete-event core, rewritten from scratch in C and hand-written assembly.",
+    measures: [
+      ["21.9×", "faster than reference SimPy"],
+      ["15×", "less peak memory"],
+      ["~18×", "geometric-mean speedup across 15 primitives"],
+      ["~13", "instructions per context switch"],
     ],
     prose: [
-      "A ground-up rewrite of SimPy's discrete-event simulation core in pure C. It keeps the elegant process-based model — write processes as plain functions that yield events and let the scheduler run them in virtual time — but tears out the Python runtime and replaces it with hand-tuned systems code.",
-      "The engine runs on a flat-array binary min-heap event queue, hand-written stack-switching coroutines with dedicated assembly for AArch64 and x86-64 (each context switch is ~13 instructions — no ucontext, no syscalls), and pool allocators that reach zero heap allocations per yield in steady state. The payoff: 21.9× faster than reference SimPy, 15× less peak memory, and an ~18× geometric-mean speedup across all fifteen measured primitives.",
+      "A rewrite of SimPy's discrete-event simulation core in pure C. It keeps SimPy's process model, where processes are plain functions that yield events and a scheduler runs them in virtual time, but replaces the Python runtime with hand-tuned C.",
+      "Events sit in a flat-array binary min-heap. Processes run as stack-switching coroutines with hand-written assembly for AArch64 and x86-64, so a context switch takes about 13 instructions, with no ucontext and no syscalls. Pool allocators bring heap allocations per yield down to zero in steady state. Against reference SimPy it's 21.9× faster and uses 15× less peak memory, with a geometric-mean speedup of about 18× across all fifteen measured primitives.",
     ],
     flow: [
       ["Process", "A plain C function that yields events."],
-      ["Schedule", "A flat-array binary min-heap orders virtual time."],
-      ["Switch", "Stack-switching coroutines in AArch64 / x86-64 asm."],
+      ["Schedule", "A flat-array binary min-heap orders events in virtual time."],
+      ["Switch", "Stack-switching coroutines in AArch64 and x86-64 assembly."],
       ["Allocate", "Pool allocators: zero heap allocations per yield."],
     ],
-    concepts: ["Systems Programming", "Data Structures", "Algorithms", "Concurrency", "Performance Optimization", "Simulation"],
-    stack: ["C", "x86-64 / ARM64 asm", "coroutines", "allocators"],
+    concepts: ["Systems programming", "Data structures", "Concurrency", "Performance", "Simulation"],
+    stack: ["C", "x86-64 and ARM64 assembly"],
     primary: ["View source", "https://github.com/yaf-coder/simpyc"],
   },
   {
-    id: "swordfish", name: "Swordfish", tagline: "autonomous submarine simulator", hue: -62,
-    rank: "Simulation", status: "Open source", year: null, role: null,
-    tags: ["Physics Simulation", "Control Systems", "Geospatial"],
-    stat: ["~125×", "real-time mission replay"],
-    lede: "A torpedo-class autonomous sub, flown through the real ocean by a deterministic six-degree-of-freedom core.",
-    stats: [
-      ["6-DOF", "Fossen-style hydrodynamics"],
-      ["200 Hz", "Classic RK4 integration"],
-      ["~125×", "Real-time: the whole mission, precomputed and scrubbable"],
-      ["2", "Real datasets: GMT bathymetry and HYCOM currents"],
+    id: "swordfish", name: "Swordfish", tagline: "Autonomous submarine simulator", hue: -62,
+    status: "Open source", year: null, role: null,
+    lede: "Flies a torpedo-class autonomous sub through the real ocean, on a deterministic six-degree-of-freedom physics core.",
+    measures: [
+      ["6", "degrees of freedom, Fossen-style hydrodynamics"],
+      ["200 Hz", "RK4 integration"],
+      ["~125×", "real time: the whole mission is precomputed, then replayed"],
     ],
     prose: [
-      "A full-stack autonomous underwater vehicle simulator that flies a torpedo-class sub through the real ocean. A deterministic six-degree-of-freedom core models the vehicle with Fossen-style hydrodynamics — added mass, Coriolis coupling, quadratic damping, and buoyant restoring moments — integrated at 200 Hz with classic RK4 for rock-solid stability.",
-      "It runs on real-world data: GMT earth_relief bathymetry and HYCOM ocean-current fields, sampled live so real currents actually push the sub off-course. An energy-aware planner routes by great circle and falls back to A* land-avoidance, a PID flight controller with derivative-on-measurement holds the line, and a precompute-then-replay engine simulates the entire mission at ~125× real-time so the whole timeline is scrubbable the instant you hit plan. A MapLibre browser client renders georeferenced bathymetry, current vectors, and live telemetry streamed over SSE.",
+      "A full-stack simulator for an autonomous underwater vehicle, flying a torpedo-class sub through the real ocean. A deterministic six-degree-of-freedom core models the vehicle with Fossen-style hydrodynamics (added mass, Coriolis coupling, quadratic damping and buoyant restoring moments), integrated at 200 Hz with classic RK4 for stability.",
+      "It uses real data: GMT earth_relief bathymetry and HYCOM ocean currents, sampled live, so real currents push the sub off course. An energy-aware planner routes along great circles and falls back to A* to avoid land, and a PID controller with derivative-on-measurement keeps the sub on its line. The whole mission is precomputed at about 125× real time, so you can scrub the full timeline as soon as you hit plan. A MapLibre browser client shows georeferenced bathymetry, current vectors and live telemetry streamed over SSE.",
     ],
     flow: [
       ["Ocean data", "GMT bathymetry and HYCOM currents, sampled live."],
-      ["Plan", "Energy-aware great-circle routing, A* around land."],
+      ["Plan", "Energy-aware great-circle routes, A* around land."],
       ["Control", "PID with derivative-on-measurement holds the line."],
-      ["Simulate", "6-DOF hydrodynamics, RK4 at 200 Hz."],
+      ["Simulate", "Six-degree-of-freedom hydrodynamics, RK4 at 200 Hz."],
       ["Replay", "Precomputed at ~125×, streamed to MapLibre over SSE."],
     ],
-    concepts: ["Physics Simulation", "Numerical Methods", "Pathfinding", "Control Systems", "Geospatial", "Real-Time Streaming"],
-    stack: ["C++17", "Eigen", "TypeScript", "MapLibre GL", "SSE", "A*"],
+    concepts: ["Physics simulation", "Numerical methods", "Pathfinding", "Control systems", "Geospatial", "Real-time streaming"],
+    stack: ["C++17", "Eigen", "TypeScript", "MapLibre GL", "SSE"],
     primary: ["View source", "https://github.com/yaf-coder/swordfish"],
   },
   {
-    id: "concordia", name: "Concordia", tagline: "matchmaking on substance", hue: 62,
-    rank: "Full-stack", status: "Open source", year: null, role: null,
-    tags: ["Full-Stack", "LLM / AI", "Recommendation"],
-    stat: ["LLM", "scored, explainable compatibility"],
-    lede: "Matchmaking that pairs people on substance: open-ended answers, read by an LLM, scored with reasons.",
-    stats: [
-      ["Free text", "Open-ended questions instead of snap judgments"],
-      ["LLM", "Agent computes nuanced, explainable scores"],
-      ["C++", "Drogon backend with JWT auth"],
-      ["Swipe", "React + Framer Motion card feed"],
-    ],
+    id: "concordia", name: "Concordia", tagline: "Matchmaking on substance", hue: 62,
+    status: "Open source", year: null, role: null,
+    lede: "Matchmaking based on what people actually write: open-ended answers, read by an LLM and scored with reasons.",
+    measures: null,
     prose: [
-      "A matchmaking platform that pairs people on substance instead of snap judgments. Users answer a set of open-ended questions about how they actually live and love, and an LLM agent reads the free-text responses to compute nuanced, explainable compatibility scores — the depth of a long conversation compressed into a ranked feed of people worth meeting.",
-      "The backend is a high-performance C++ service on the Drogon framework, with JWT auth and a migration-managed relational schema; a Python FastAPI agent handles the LLM compatibility scoring; and a React + Vite + Tailwind frontend, animated with Framer Motion, delivers the swipe-card experience end to end.",
+      "A matchmaking platform that pairs people on substance instead of snap judgments. People answer open-ended questions about how they live and love. An LLM agent reads the answers and gives each pair a compatibility score with an explanation, and the results become a ranked feed of people worth meeting.",
+      "The backend is a C++ service built on Drogon, with JWT auth and a migration-managed relational schema. A Python FastAPI agent does the LLM scoring. The frontend is React, Vite and Tailwind, with Framer Motion for the swipe cards.",
     ],
     flow: [
       ["Answer", "Open-ended questions about how you live and love."],
-      ["Read", "A FastAPI LLM agent reads the free text."],
-      ["Score", "Nuanced, explainable compatibility."],
+      ["Read", "A FastAPI LLM agent reads the free-text answers."],
+      ["Score", "A compatibility score for each pair, with reasons."],
       ["Serve", "C++ on Drogon, JWT auth, PostgreSQL."],
-      ["Swipe", "A ranked card feed in React + Framer Motion."],
+      ["Swipe", "A ranked card feed in React and Framer Motion."],
     ],
-    concepts: ["Full-Stack", "Databases", "LLM / AI", "Auth & Security", "Web", "Recommendation"],
+    concepts: ["Full-stack", "Databases", "LLMs", "Auth and security", "Recommendation"],
     stack: ["C++", "Drogon", "Python", "FastAPI", "React", "PostgreSQL"],
     primary: ["View source", "https://github.com/yaf-coder/concordia"],
   },
 ];
+
+const ICON = {
+  down: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`,
+  right: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  ext: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`,
+};
 
 // Each project's palette: the home page's coral, indigo and lavender, turned by the project's hue.
 const H = (x) => ((x % 360) + 360) % 360;
 const accentOf = (p) => `hsl(${H(346 + p.hue)} 85% 66%)`;
 const paletteVars = (p) =>
   `--accent:${accentOf(p)};--accent-2:hsl(${H(225 + p.hue)} 62% 52%);--accent-3:hsl(${H(268 + p.hue)} 78% 78%)`;
-const pad2 = (n) => String(n + 1).padStart(2, "0");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------------------------------------------------------------- tiles
 const tileHTML = (p, i) => `
   <button class="tile" data-i="${i}" style="${paletteVars(p)}" aria-label="Open ${esc(p.name)}">
-    <span class="idx">${pad2(i)}</span>
     <span><span class="name">${esc(p.name)}</span><span class="tagline">${esc(p.tagline)}</span></span>
-    <span class="chips">${p.tags.map((t, k) => `<span class="chip${k === 0 ? " fill" : ""}">${esc(t)}</span>`).join("")}</span>
-    <span class="stat"><b>${esc(p.stat[0])}</b><small>${esc(p.stat[1])}</small></span>
-    <span class="open" aria-hidden="true">↓</span>
+    <span class="desc">${esc(p.lede)}</span>
+    <span class="open">${ICON.down}</span>
   </button>`;
 
 const list = document.getElementById("list");
@@ -731,27 +598,29 @@ function fill(i) {
   const p = PROJECTS[i];
   for (const decl of paletteVars(p).split(";")) { const [k, v] = decl.split(":"); detail.style.setProperty(k, v); }
   $("barName").textContent = p.name;
-  $("count").textContent = `${pad2(i)} / ${pad2(PROJECTS.length - 1)}`;
-  $("dEyebrow").textContent = `${pad2(i)} — ${p.rank}`;
-  $("dName").innerHTML = `<span class="light">${esc(p.name)}</span><span class="bold">${esc(p.tagline)}</span>`;
+  $("count").textContent = `${i + 1} of ${PROJECTS.length}`;
+  $("dName").textContent = p.name;
+  $("dTagline").textContent = p.tagline;
   $("dLede").textContent = p.lede;
+  const ext = p.primary[1].startsWith("http");
   $("dActions").innerHTML =
-    `<a class="cta" href="${esc(p.primary[1])}" ${p.primary[1].startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(p.primary[0])} ${p.primary[1].startsWith("http") ? "↗" : "→"}</a>` +
-    `<a class="cta ghost" href="#how" data-jump="how">How it works ↓</a>`;
+    `<a class="cta" href="${esc(p.primary[1])}" ${ext ? 'target="_blank" rel="noopener"' : ""}>${esc(p.primary[0])} ${ext ? ICON.ext : ICON.right}</a>` +
+    `<a class="cta ghost" href="#how" data-jump="how">How it works ${ICON.down}</a>`;
   const meta = [
     ["Status", p.status],
     ["Year", p.year, "Year"],
     ["Role", p.role, "Role"],
-    [p.stack ? "Core stack" : "Focus", (p.stack || p.concepts).slice(0, 3).join(" · ")],
+    [p.stack ? "Built with" : "Focus", (p.stack || p.concepts).slice(0, 3).join(", ")],
   ];
   $("dMeta").innerHTML = meta.map(([l, v, ph]) =>
     `<div><div class="label">${l}</div><div class="val">${v ? esc(v) : `<span class="tbd" title="placeholder">add ${ph.toLowerCase()}</span>`}</div></div>`).join("");
-  $("dStats").innerHTML = p.stats.map(([b, s]) => `<div class="stat-card"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("dGrid").classList.toggle("solo", !p.measures);
+  $("dMeasures").innerHTML = (p.measures || []).map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
   $("dProse").innerHTML = p.prose.map((t) => `<p>${esc(t)}</p>`).join("");
-  $("dFlow").innerHTML = p.flow.map(([h, t]) => `<div class="node"><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join("");
+  $("dFlow").innerHTML = p.flow.map(([h, t]) => `<li><h4>${esc(h)}</h4><p>${esc(t)}</p></li>`).join("");
   $("dChips").innerHTML =
-    `<div><div class="label">Concepts</div><div class="chips">${p.concepts.map((c) => `<span class="chip fill">${esc(c)}</span>`).join("")}</div></div>` +
-    (p.stack ? `<div><div class="label">Stack</div><div class="chips">${p.stack.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div></div>` : "");
+    `<div><h4>Concepts</h4><p>${p.concepts.map(esc).join(", ")}</p></div>` +
+    (p.stack ? `<div><h4>Stack</h4><p>${p.stack.map(esc).join(", ")}</p></div>` : "");
   const n = (i + 1) % PROJECTS.length;
   $("dNext").innerHTML = tileHTML(PROJECTS[n], n);
 }
