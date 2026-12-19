@@ -213,18 +213,18 @@
   function layout() {
     const W = hero.clientWidth, H = hero.clientHeight;
     const R = Math.min(0.336 * H, 0.2 * W), cx = W - 1.27 * R, cy = 0.49 * H;
-    // As big as fits: 1.85R wide, centred on the glass, but never over the
+    // As big as fits: 2.15R wide, a little left of the glass, but never over the
     // headline or intro and never past the right edge.
     const range = document.createRange();
     range.selectNodeContents(document.querySelector(".copy h1"));
     const textRight = Math.max(range.getBoundingClientRect().right,
                                document.querySelector(".copy .sub").getBoundingClientRect().right);
-    let w = 1.85 * R, x = cx - 0.4 * R - w / 2;
-    x = Math.max(x, textRight + 36);
+    let w = 2.15 * R, x = cx - 0.55 * R - w / 2;
+    x = Math.max(x, textRight + 24);
     w = Math.min(w, W - 24 - x);
     pol.style.width = w + "px";
     const h = pol.offsetHeight;
-    const y = cy + 0.22 * R - h / 2;
+    const y = Math.max(cy - 0.12 * R - h / 2, hero.querySelector(".nav").getBoundingClientRect().bottom + 16);
     pol.style.left = x + "px"; pol.style.top = y + "px";
     // the corner button: the same cluster, scaled down to MINI_W wide
     const k = MINI_W / w;
