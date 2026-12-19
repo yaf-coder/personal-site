@@ -24,26 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          # Node 24 ships npm 11, which matches the lockfile format. Node 20's
-          # npm 10 rejects it (npm changed how it records @emnapi optional deps).
-          node-version: 24
-          cache: npm
-
-      # `npm install`, not `npm ci`: the lockfile can't record the Linux-only
-      # @emnapi/* optional deps (sub-deps of a WASM binding that macOS never
-      # installs), so `npm ci`'s strict validation fails on the runner. Plain
-      # install resolves correctly for the runner platform.
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Build static export
-        run: npm run build
-
-      # Belt-and-suspenders: keeps GitHub from Jekyll-processing the _next/ dir.
-      - name: Disable Jekyll
-        run: touch ./out/.nojekyll
+      # The site is the static redesign in mockups/glass: plain HTML, CSS and
+      # JS, no build step. (The v1 Next.js app in src/ is no longer deployed.)
+      - name: Assemble the site
+        run: |
+          mkdir out
+          cp -R mockups/glass/. out/
+          cp public/CNAME out/
+          touch out/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
