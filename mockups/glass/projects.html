@@ -361,13 +361,6 @@
   @keyframes drift2 { to { transform: translate(6vw, -8vh) scale(0.92); } }
   @keyframes drift3 { to { transform: translate(10vw, -6vh) scale(1.08); } }
 
-  /* Gradient type: indigo → violet → coral, as on the home sphere */
-  .intro h1 .bold, .band-link .bold-i {
-    background: linear-gradient(95deg, #2f4ea6 0%, #7a5bd0 45%, #f4667f 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    padding-right: 0.08em; display: inline-block; width: fit-content;
-  }
-
   /* Tiles: glass tinted with the project's own colours, a gradient spine, gradient numbers */
   .tile {
     background:
@@ -386,11 +379,6 @@
   .tile::before {
     content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0;
     background: linear-gradient(180deg, var(--accent-3), var(--accent), var(--accent-2));
-  }
-  .tile .idx, .tile .stat b, .stat-card b, .d-copy h2 .bold, .section > header h3 .bold {
-    background: linear-gradient(95deg, var(--accent-2, #2f4ea6), var(--accent, #f4667f));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    padding-right: 0.06em;
   }
   .tile .open { background: rgba(255,255,255,0.85); }
   .tile:hover .open {
@@ -419,11 +407,7 @@
     font-size: clamp(40px, 5vw, 84px); font-weight: 300; letter-spacing: -0.035em; line-height: 1;
     text-decoration: none; color: #fff;
   }
-  .band-link .bold-i {
-    font-weight: 700; font-style: italic;
-    background: linear-gradient(95deg, #c9d4ff, #f7a3b4);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  .band-link .bold-i { font-weight: 700; font-style: italic; }
   .band-foot {
     margin-top: 12vh; padding-top: 2.4vh;
     border-top: 1px solid rgba(255,255,255,0.18);
