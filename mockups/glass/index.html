@@ -72,9 +72,11 @@
   }
   .nav a:not(.mark):hover::after { transform: scaleX(1); }
 
+  /* centred in the space below the nav */
   .copy {
     position: absolute; z-index: 5;
-    left: 6.6vw; top: 19vh;
+    left: 6.6vw; top: calc(50% + 6.5vh);
+    transform: translateY(-50%);
     width: 48vw;
   }
   h1 {
