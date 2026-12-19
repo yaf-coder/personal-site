@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>My work (mockup)</title>
+<title>My work · Yafee Khan</title>
+<meta name="description" content="Yafee Khan: CS + Physics student at Yale, building fast, memory-safe systems and applied AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
@@ -277,6 +278,19 @@
     .tile, .tile .open, .reveal { transition: none !important; }
   }
 
+  /* phones: tiles stack, case-study sections go to one column */
+  @media (max-width: 720px) {
+    .tile { grid-template-columns: minmax(0, 1fr) 44px; gap: 14px 16px; padding: 22px 20px 24px 22px; }
+    .tile .desc { grid-column: 1 / -1; grid-row: 2; }
+    .tile .open { grid-column: 2; grid-row: 1; margin-right: 0; }
+    .d-bar .bar-name { display: none; }
+    .d-hero-grid, .d-hero-grid.solo { grid-template-columns: minmax(0, 1fr); gap: 6vh; }
+    .d-meta { flex-wrap: wrap; gap: 20px 32px; }
+    .d-meta > div, .d-meta > div:last-child { flex: 1 1 40%; white-space: normal; }
+    .section { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 9vh; }
+    .built { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  }
+
   /* ================= Colour pass ================= */
   /* Drifting light: the home page's coral, indigo, lavender and sky, blurred into a mesh */
   .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -436,15 +450,6 @@
         <div class="built" id="dChips"></div>
       </div>
 
-      <div class="section">
-        <h3>Demo and screenshots</h3>
-        <div class="gallery">
-          <div class="frame">Demo video (placeholder)</div>
-          <div class="frame">Screenshot (placeholder)</div>
-          <div class="frame">Screenshot (placeholder)</div>
-        </div>
-      </div>
-
       <div class="next band">
         <h3 class="next-label">Next project</h3>
         <div id="dNext"></div>
@@ -488,7 +493,7 @@ const PROJECTS = [
     ],
     concepts: ["Personal AI", "Long-term memory", "Assistants"],
     stack: null,               // flagship: sell, don't spec
-    primary: ["Request an invite", "#"],
+    primary: null,             // invite-only beta: no public link
   },
   {
     id: "veritas", name: "Veritas", tagline: "Hallucination-proof research", hue: -32,

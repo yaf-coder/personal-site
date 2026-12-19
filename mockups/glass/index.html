@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Yafee Khan (mockup)</title>
+<title>Yafee Khan</title>
+<meta name="description" content="Yafee Khan: CS + Physics student at Yale, building fast, memory-safe systems and applied AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;1,600;1,700&display=swap" rel="stylesheet" />
@@ -153,6 +154,13 @@
   }
   .pol-min:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
+  /* phones: menu on one line, text a little wider */
+  @media (max-width: 720px) {
+    .nav { width: 100%; gap: 6vw; font-size: 14px; white-space: nowrap; }
+    .nav .mark { margin-right: 0; }
+    .copy { width: 50vw; top: 17vh; }
+    .sub { max-width: none; font-size: 15px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .polaroids { transition: none; }
   }
@@ -164,7 +172,7 @@
     <div class="grain"></div>
 
     <nav class="nav">
-      <a class="mark" href="#">Yafee Khan</a>
+      <a class="mark" href="index.html">Yafee Khan</a>
       <a href="about.html">About</a>
       <a href="projects.html">My work</a>
       <a href="Yafee_Khan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -219,12 +227,25 @@
     range.selectNodeContents(document.querySelector(".copy h1"));
     const textRight = Math.max(range.getBoundingClientRect().right,
                                document.querySelector(".copy .sub").getBoundingClientRect().right);
-    let w = 2.5 * R, x = cx - 0.55 * R - w / 2;
-    x = Math.max(x, textRight + 24);
-    w = Math.min(w, W - 24 - x);
-    pol.style.width = w + "px";
-    const h = pol.offsetHeight;
-    const y = Math.max(cy - 0.12 * R - h / 2, hero.querySelector(".nav").getBoundingClientRect().bottom + 16);
+    let w, x, y, h;
+    if (W < 720) {
+      // phones: no room beside the text, so they sit under the button, as wide as the text column allows
+      const below = document.querySelector(".copy .cta").getBoundingClientRect().bottom + 32;
+      x = 0.066 * W;
+      pol.style.width = "100px";
+      const ratio = pol.offsetHeight / 100;
+      w = Math.min(W - 2 * x, (H - below - 24) / ratio);
+      pol.style.width = w + "px";
+      h = pol.offsetHeight;
+      y = below;
+    } else {
+      w = 2.5 * R; x = cx - 0.55 * R - w / 2;
+      x = Math.max(x, textRight + 24);
+      w = Math.min(w, W - 24 - x);
+      pol.style.width = w + "px";
+      h = pol.offsetHeight;
+      y = Math.max(cy - 0.12 * R - h / 2, hero.querySelector(".nav").getBoundingClientRect().bottom + 16);
+    }
     pol.style.left = x + "px"; pol.style.top = y + "px";
     // the corner button: the same cluster, scaled down to MINI_W wide
     const k = MINI_W / w;
