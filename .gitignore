@@ -47,3 +47,6 @@ next-env.d.ts
 # Taste Skill is fetched by scripts/setup-taste-skill.sh, not committed (about 120 MB)
 .claude/skills/design-taste-frontend/
 .taste-skill/
+
+# case-study research and raw captures (not deployed)
+research/

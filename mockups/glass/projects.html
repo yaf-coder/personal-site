@@ -277,8 +277,123 @@
 
   .next-label { font-size: clamp(20px, 1.6vw, 24px); font-weight: 600; margin-bottom: 18px; }
 
+  /* ---------- Showcase: the work itself, first ---------- */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .section.stack { grid-template-columns: minmax(0, 1fr); gap: 4.5vh; }
+  #show { margin-bottom: 12vh; }
+  .shots { display: grid; gap: 4vh; }
+  .shots .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .shot { margin: 0; min-width: 0; }
+  .shot button {
+    display: block; width: 100%; padding: 0; overflow: hidden;
+    border-radius: 14px; border: 1px solid var(--glass-line); background: #fff;
+    box-shadow: 0 18px 50px rgba(25, 45, 110, 0.14);
+    cursor: zoom-in;
+    transition: transform .25s cubic-bezier(0.23, 1, 0.32, 1), box-shadow .25s ease;
+  }
+  .shot button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shots .row .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+  .shot figcaption { margin-top: 12px; max-width: 62ch; font-size: 15px; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+  .shots-note { font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+  @media (hover: hover) and (pointer: fine) {
+    .shot button:hover { transform: translateY(-2px); box-shadow: 0 24px 60px rgba(25, 45, 110, 0.2); }
+  }
+
+  /* SimpyC has no screens: a chart and a real run stand in */
+  .chart { max-width: 1000px; }
+  .chart-title { font-size: clamp(19px, 1.4vw, 22px); font-weight: 700; letter-spacing: -0.01em; }
+  .chart-sub { margin-top: 6px; max-width: 70ch; font-size: 15px; line-height: 1.5; font-weight: 500; color: var(--ink-soft); }
+  .bars { position: relative; margin-top: 26px; display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 18px; }
+  .b-label { font-size: 14px; font-weight: 500; color: var(--ink-2); align-self: center; text-align: right; white-space: nowrap; }
+  .b-track { position: relative; height: 26px; display: flex; align-items: center; outline: none; }
+  .b-track:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); border-radius: 4px; }
+  .b-bar { position: relative; z-index: 1; height: 14px; border-radius: 0 4px 4px 0; background: var(--accent-2); transition: opacity .15s ease; }
+  .bars:has(.b-track:hover) .b-bar, .bars:has(.b-track:focus-visible) .b-bar { opacity: .45; }
+  .b-track:hover .b-bar, .b-track:focus-visible .b-bar { opacity: 1 !important; }
+  .b-val { position: relative; z-index: 1; margin-left: 8px; font-size: 14px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .b-grid { position: absolute; top: 0; bottom: 30px; left: calc(170px + 18px); right: 0; pointer-events: none; }
+  .b-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(11, 22, 51, 0.09); }
+  .b-grid .ref { width: 0; background: none; border-left: 1.5px dashed var(--ink-soft); }
+  .b-grid .ref span { position: absolute; top: -22px; left: 6px; font-size: 13px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+  .b-axis { position: relative; height: 30px; grid-column: 2; }
+  .b-axis span { position: absolute; top: 8px; transform: translateX(-50%); font-size: 13px; font-weight: 500; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .b-tip {
+    position: absolute; z-index: 3; pointer-events: none;
+    padding: 10px 12px; border-radius: 10px; background: #fff;
+    box-shadow: 0 12px 30px rgba(25, 45, 110, 0.18);
+    font-size: 13px; line-height: 1.45; font-weight: 500; color: var(--ink-2); white-space: nowrap;
+    opacity: 0; transition: opacity .12s ease;
+  }
+  .b-tip.on { opacity: 1; }
+  .b-tip b { display: block; font-size: 14px; color: var(--ink); }
+  .b-table { margin-top: 18px; font-size: 14px; font-weight: 500; }
+  .b-table summary { cursor: pointer; font-weight: 600; width: fit-content; }
+  .b-table table { margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .b-table th, .b-table td { padding: 6px 18px 6px 0; text-align: right; border-bottom: 1px solid rgba(11, 22, 51, 0.08); }
+  .b-table th:first-child, .b-table td:first-child { text-align: left; }
+  .b-table th { font-weight: 600; color: var(--ink-soft); }
+  .term {
+    margin: 0; max-width: 720px; overflow-x: auto;
+    padding: 20px 24px 22px; border-radius: 14px;
+    background: #0b1633; color: #dbe5ff;
+    box-shadow: 0 18px 50px rgba(25, 45, 110, 0.18);
+    font: 500 13.5px/1.7 ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .term .cmd { color: #8fa6e0; }
+
+  /* ---------- Key decisions ---------- */
+  .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 5vh 3.4vw; }
+  .decisions li { padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent); }
+  .decisions h4 { font-size: clamp(18px, 1.35vw, 21px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+  .decisions p { margin-top: 8px; max-width: 54ch; font-size: 16px; line-height: 1.6; font-weight: 500; color: var(--ink-2); }
+
+  /* ---------- How it works: a left-to-right diagram ---------- */
+  .flow { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 36px; counter-reset: step; }
+  .flow li {
+    position: relative; counter-increment: step;
+    padding: 20px 18px 22px; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.6); border: 1px solid var(--glass-line);
+    box-shadow: 0 10px 30px rgba(25, 45, 110, 0.07);
+  }
+  .flow li::before {
+    content: counter(step);
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-size: 13px; font-weight: 700;
+  }
+  .flow li:not(:last-child)::after {
+    content: ""; position: absolute; top: 50%; right: -32px; width: 28px; height: 12px; margin-top: -6px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M1 6h24M20 1l5 5-5 5' fill='none' stroke='%230b1633' stroke-opacity='.45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .flow h4 { margin-top: 14px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .flow p { margin-top: 6px; font-size: 15px; line-height: 1.5; font-weight: 500; color: var(--ink-2); }
+  @media (max-width: 1100px) {
+    .flow { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 30px; max-width: 560px; }
+    .flow li:not(:last-child)::after { top: auto; bottom: -24px; right: auto; left: 28px; margin: 0; transform: rotate(90deg); transform-origin: left center; width: 22px; }
+  }
+
+  /* ---------- Screenshot viewer ---------- */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    padding: 72px 3vw 28px;
+    background: rgba(7, 15, 42, 0.86);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    visibility: hidden; opacity: 0;
+    transition: opacity .2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear .2s;
+  }
+  .lightbox.on { visibility: visible; opacity: 1; transition: opacity .2s cubic-bezier(0.23, 1, 0.32, 1); }
+  .lightbox img {
+    max-width: 94vw; max-height: calc(100vh - 160px); border-radius: 10px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    transform: scale(0.97); transition: transform .25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .lightbox.on img { transform: none; }
+  .lightbox p { max-width: 70ch; text-align: center; font-size: 15px; line-height: 1.5; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+  .lightbox .pill { position: absolute; top: 20px; right: 3vw; color: var(--ink); }
+
   @media (prefers-reduced-motion: reduce) {
-    .tile, .tile .open, .reveal { transition: none !important; }
+    .tile, .tile .open, .reveal, .shot button, .lightbox img { transition: none !important; }
   }
 
   /* phones: tiles stack, case-study sections go to one column */
@@ -292,6 +407,12 @@
     .d-meta > div, .d-meta > div:last-child { flex: 1 1 40%; white-space: normal; }
     .section { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 9vh; }
     .built { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .decisions { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .shots .row { grid-template-columns: minmax(0, 1fr); }
+    .bars { grid-template-columns: 112px minmax(0, 1fr); column-gap: 10px; }
+    .b-grid { left: calc(112px + 10px); }
+    .b-label { font-size: 12.5px; white-space: normal; line-height: 1.2; }
+    .term { font-size: 12px; padding: 16px 18px; }
   }
 
   /* ================= Colour pass ================= */
@@ -400,7 +521,7 @@
 
   <section class="intro">
     <h1>My work</h1>
-    <p class="sub">Six things I've worked on, most important first. Open one to see what it does, how it works and what it's made with.</p>
+    <p class="sub">Six things I've worked on, most important first. Open one to see it in action, the decisions behind it and how it works.</p>
   </section>
 
   <section class="list" id="list"></section>
@@ -438,14 +559,24 @@
     </section>
 
     <section class="d-body">
+      <div class="section stack" id="show">
+        <h3 class="sr-only">In action</h3>
+        <div id="dShow"></div>
+      </div>
+
       <div class="section" id="overview">
         <h3>Overview</h3>
         <div class="prose" id="dProse"></div>
       </div>
 
-      <div class="section" id="how">
+      <div class="section" id="decide">
+        <h3>Key decisions</h3>
+        <ol class="decisions" id="dDecide"></ol>
+      </div>
+
+      <div class="section stack" id="how">
         <h3>How it works</h3>
-        <ol class="steps" id="dFlow"></ol>
+        <ol class="flow" id="dFlow"></ol>
       </div>
 
       <div class="section" id="built">
@@ -460,9 +591,16 @@
     </section>
   </div>
 
+  <!-- Screenshot viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button class="pill" id="lbClose">Close</button>
+    <img id="lbImg" alt="" />
+    <p id="lbCap"></p>
+  </div>
+
 <script>
 // ---------------------------------------------------------------- content
-// Copy is drawn from the current site's project data. Anything marked tbd is a placeholder.
+// Facts come from each project's code, commit history and local runs (see research/, not deployed).
 const PROJECTS = [
   {
     id: "raiven", name: "Raiven", tagline: "AI-native commercial real estate", hue: -95,
@@ -483,39 +621,68 @@ const PROJECTS = [
     status: "Private beta", year: "2026", role: "Founder",
     lede: "An AI companion with infinite memory. It remembers what you tell it, so you never start from scratch.",
     measures: null,
+    shots: [
+      ["remembers", 2000, 913, "Mentioned once in passing, used in a brand-new conversation. Matrix brings up the allergy on its own."],
+      ["next-conversation", 2000, 1342, "A fresh conversation with no chat history. It recalls four things you told it and connects the visit to your race."],
+      ["weekend-plan", 2000, 1048, "The weekend plan it builds around everything it knows."],
+      ["memory-map", 2000, 1050, "What it learned in one conversation, filed into a map of your life."],
+    ],
+    shotsNote: "Demo run on a sample profile. Replies are word for word.",
     prose: [
       "An AI companion with infinite memory. Matrix keeps every conversation, detail and preference you share, and carries it from one day to the next. You never start from scratch, and you never repeat yourself.",
       "Most assistants forget everything when you close the tab. Matrix learns who you are, links what you've told it across conversations, and gets more useful the longer you use it.",
       "It connects to your calendar, email and daily routine, so it can bring up what you need before you ask. It's live now in a private, invite-only beta.",
     ],
+    decisions: [
+      ["You never say “remember this”", "Matrix notices lasting facts as you talk and files them away in the background, so the conversation stays quick. In the demo it picked up five facts from three casual messages."],
+      ["A map of your life, not a pile of chat logs", "Every fact goes where it belongs: food, schedule, health. Related things sit together, which is how a visit, an allergy and a race weeks apart end up connected."],
+      ["It only says what it knows", "Every answer has to trace back to something you told it. When a personal detail is missing, it asks you instead of guessing."],
+      ["It checks before it acts", "Sending anything on your behalf needs your clear yes, and Matrix itself checks that yes. The AI can't approve its own actions."],
+      ["Private by design", "Every tester has their own separate memory. Access is by invitation, in a private DM, and calendar and email connect per person through their own sign-in."],
+    ],
     flow: [
-      ["Talk", "Tell it anything, the way you'd tell a friend."],
-      ["Remember", "It keeps every detail you share."],
-      ["Connect", "It links what you've said across conversations."],
-      ["Anticipate", "It brings up what you need before you ask."],
+      ["Talk", "Message it about anything, the way you'd text a friend."],
+      ["Recall", "It pulls only the memories that matter for this message."],
+      ["Answer", "It replies from what it knows, and asks when something's missing."],
+      ["Learn", "In the background, it files away what's worth keeping."],
+      ["Connect", "Days later, it already knows, and links it all together."],
     ],
     concepts: ["Personal AI", "Long-term memory", "Assistants"],
     stack: null,               // flagship: sell, don't spec
     primary: null,             // invite-only beta: no public link
   },
   {
-    id: "veritas", name: "Veritas", tagline: "Hallucination-proof research", hue: -32,
-    status: "Won Tartan Hacks", year: "2025", role: "Creator",
-    lede: "A literature-review engine where every sentence traces back to a real quote in a real paper.",
+    id: "veritas", name: "Veritas", tagline: "Research you can check", hue: -32,
+    status: "Prize winner, Tartan Hacks", year: "2025", role: "Creator",
+    lede: "A literature-review engine that only writes from quotes it has checked against the paper they came from.",
     measures: null,
+    shots: [
+      ["source-card", 2000, 1250, "Each source card lists the exact quotes pulled from the paper. Every one was matched to the page it came from."],
+      ["ask", 2000, 1250, "Ask a question, and drop in your own PDFs if you have them."],
+      ["verifying", 2000, 1250, "Progress streams in live as each quote is checked against its page."],
+      ["results", 2000, 1250, "The finished review: three sources, 35 verified quotes, 35 findings."],
+    ],
+    shotsNote: "A rerun of the team's demo question. The AI service Veritas ran on has since shut down, so the quotes come from the team's original run.",
     prose: [
-      "A literature-review engine with one rule: every sentence it writes has to trace back to a real quote in a real paper. You give Veritas a research question and get back a fully sourced review with zero hallucinated claims. Each claim links to the passage that supports it, shown in expandable source cards. It won Tartan Hacks.",
-      "A streaming FastAPI pipeline finds candidate papers and ranks them with LLM relevance scoring. It then extracts quotes, refines them, checks each claim against them, and writes up a full literature review plus an executive summary. An MCP server connects the agent to academic databases, and you can drag in your own PDFs to use as the sources instead.",
+      "A literature-review engine built around one rule: it only writes from quotes it has checked. Ask a research question, and Veritas finds papers, pulls out the exact passages that answer it, and matches each one against the page it came from. Anything it can't find word for word is thrown out.",
+      "What's left becomes the review. Each key finding comes from one verified quote, the review cites its papers by number, and you can open any source card to read the quotes behind it. We built it in a weekend at Tartan Hacks as a team of four, and it won a prize.",
+    ],
+    decisions: [
+      ["Every quote is checked twice", "The model's quotes are dropped unless they appear word for word in the paper. A second pass reopens the cited page and deletes any quote that isn't on it."],
+      ["The model writes from quotes, not papers", "Findings, the summary and the review are generated only from verified quotes, which keeps the writing tied to what the sources actually say."],
+      ["Three databases, filtered by field", "arXiv, Semantic Scholar and OpenAlex are searched in parallel. A relevance pass rejects papers from the wrong field, so a chemistry question about PFAS doesn't pull in computer-science papers on PFAs."],
+      ["Progress streams as it happens", "Instead of one long wait, the backend streams each step to the page, so you watch sources being found and quotes being verified."],
+      ["Bring your own papers", "Drop in PDFs and Veritas skips the search entirely. Your files become the sources."],
     ],
     flow: [
-      ["Discover", "Find candidate papers, or use the PDFs you drop in."],
-      ["Rank", "LLM relevance scoring sorts the evidence."],
-      ["Extract", "Pull out the exact quotes that matter."],
-      ["Verify", "Refine the quotes and check every claim against them."],
-      ["Write up", "Stream a sourced review and an executive summary."],
+      ["Ask", "Type a question, or drop in your own PDFs."],
+      ["Find", "Search three databases, score relevance, keep the best three papers."],
+      ["Extract", "Pull the exact quotes that answer the question."],
+      ["Verify", "Match every quote to its page and delete what doesn't match."],
+      ["Write", "Turn verified quotes into findings, a summary and a cited review."],
     ],
-    concepts: ["Multi-agent systems", "LLM pipelines", "Retrieval (RAG)", "NLP", "Claim verification", "Full-stack"],
-    stack: ["React", "Vite", "FastAPI", "Python", "MCP"],
+    concepts: ["LLM pipelines", "Retrieval", "Claim verification", "Streaming", "Full-stack"],
+    stack: ["React", "TypeScript", "FastAPI", "Python", "GPT-4o"],
     primary: ["View source", "https://github.com/yaf-coder/veritas"],
   },
   {
@@ -523,23 +690,55 @@ const PROJECTS = [
     status: "Open source", year: "2026", role: "Creator",
     lede: "SimPy's discrete-event core, rewritten from scratch in C and hand-written assembly.",
     measures: [
-      ["21.9×", "faster than reference SimPy"],
-      ["15×", "less peak memory"],
-      ["~18×", "geometric-mean speedup across 15 primitives"],
-      ["~13", "instructions per context switch"],
+      ["~20×", "faster than SimPy on a factory simulation that uses all 14 primitives"],
+      ["10–14×", "less peak memory"],
+      ["~12×", "geometric-mean speedup across 15 primitives"],
+      ["25", "instructions per context switch, about 12 ns"],
     ],
+    chart: {
+      title: "Speedup over SimPy, per primitive",
+      sub: "Median of 9 runs each on an Apple M4 Pro, against SimPy 4.1.2. The dashed line is the same speed as SimPy.",
+      max: 40, ticks: [0, 10, 20, 30, 40],
+      // [name, SimPy ns per op, SimpyC ns per op]
+      rows: [
+        ["Timeout", 530, 65.1], ["Event trigger", 1386, 127.9], ["Callback", 36, 4.7],
+        ["New process (cold)", 2550, 3866.9], ["Reused process", 1326, 173.5],
+        ["Resource", 2090, 68.4], ["Priority resource", 2601, 67.4], ["Preemptive resource", 3001, 96.7],
+        ["Container", 2413, 140.1], ["Store", 2290, 167.9], ["Filter store", 2555, 185.0], ["Priority store", 2700, 171.4],
+        ["All-of condition", 4201, 266.2], ["Any-of condition", 4087, 263.8], ["Interrupt", 5588, 548.4],
+      ],
+    },
+    trace: {
+      cmd: "./examples/car_wash",
+      lines: [
+        "car 0 arrives at 16.04", "car 0 starts wash at 16.04", "car 1 arrives at 17.33", "car 1 starts wash at 17.33",
+        "car 2 arrives at 17.95", "car 3 arrives at 20.61", "car 0 leaves at  21.04", "car 2 starts wash at 21.04",
+        "car 1 leaves at  22.33", "car 3 starts wash at 22.33", "…", "car 7 leaves at  37.33", "done at 37.33",
+      ],
+      cap: "SimPy's car-wash tutorial, ported to C: two bays, eight cars, every event in virtual time.",
+    },
     prose: [
       "A rewrite of SimPy's discrete-event simulation core in pure C. It keeps SimPy's process model, where processes are plain functions that yield events and a scheduler runs them in virtual time, but replaces the Python runtime with hand-tuned C.",
-      "Events sit in a flat-array binary min-heap. Processes run as stack-switching coroutines with hand-written assembly for AArch64 and x86-64, so a context switch takes about 13 instructions, with no ucontext and no syscalls. Pool allocators bring heap allocations per yield down to zero in steady state. Against reference SimPy it's 21.9× faster and uses 15× less peak memory, with a geometric-mean speedup of about 18× across all fifteen measured primitives.",
+      "Events sit in a flat-array binary min-heap. Each process gets its own small C stack, and switching between them is 25 instructions of hand-written assembly on ARM64 (17 on x86-64), with no ucontext and no syscalls. Pool allocators bring heap allocations per yield down to zero. On a factory simulation that uses every primitive, it runs about 20× faster than reference SimPy, uses 10–14× less peak memory, and produces exactly the same results.",
+    ],
+    decisions: [
+      ["Hand-written stack switching", "Each process runs on its own 16 KiB C stack. A switch saves and restores only the callee-saved registers, with none of the signal-mask syscalls ucontext makes, so user code reads like a SimPy generator but runs as plain C."],
+      ["One flat array for the event queue", "A binary min-heap ordered by time, priority and a sequence number. The sequence number keeps same-time events first in, first out, matching SimPy's ordering exactly."],
+      ["Recycle instead of malloc", "Fired events and finished processes go back to pools. Heap allocations stay flat from 10 to 100,000 yields per process, so a steady-state yield allocates nothing."],
+      ["Callbacks in a packed array", "Swapping a linked list, with one malloc per subscription, for a packed array cut callback cost from about 30 ns to about 5 ns."],
+      ["Checked against SimPy itself", "The same factory simulation runs in both, and the results have to match: 1,666 produced, 1,665 shipped, 185 preempted and 666 reviewed, on every run."],
+      ["The cost of real stacks", "A brand-new process needs a fresh stack, so cold spawns are slower than SimPy (0.7×). Reused processes come from the pool and run about 8× faster."],
     ],
     flow: [
-      ["Process", "A plain C function that yields events."],
-      ["Schedule", "A flat-array binary min-heap orders events in virtual time."],
-      ["Switch", "Stack-switching coroutines in AArch64 and x86-64 assembly."],
-      ["Allocate", "Pool allocators: zero heap allocations per yield."],
+      ["Spawn", "Take a process and its stack from the pool."],
+      ["Schedule", "Push the event onto the min-heap by time, priority and sequence."],
+      ["Step", "Pop the earliest event, advance the clock, run its callbacks."],
+      ["Resume", "Switch into the process in 25 instructions."],
+      ["Yield", "Wait on the next event and switch back out."],
+      ["Recycle", "Return fired events and finished processes to their pools."],
     ],
     concepts: ["Systems programming", "Data structures", "Concurrency", "Performance", "Simulation"],
-    stack: ["C", "x86-64 and ARM64 assembly"],
+    stack: ["C", "ARM64 and x86-64 assembly"],
     primary: ["View source", "https://github.com/yaf-coder/simpyc"],
   },
   {
@@ -549,18 +748,33 @@ const PROJECTS = [
     measures: [
       ["6", "degrees of freedom, Fossen-style hydrodynamics"],
       ["200 Hz", "RK4 integration"],
-      ["~125×", "real time: the whole mission is precomputed, then replayed"],
+      ["113×", "real time: a 1 h 45 min mission computed in 56 seconds"],
+    ],
+    shots: [
+      ["telemetry", 2000, 1250, "Mid-mission at 16× playback. The sub has just rounded Point Pinos, with depth, power and battery updating live."],
+      ["route", 2000, 1250, "The planner bends the route around the point instead of crossing land."],
+      ["currents", 2000, 1250, "Ocean currents at 40 m, and Monterey Canyon in 3D."],
+      ["complete", 2000, 1250, "Mission complete: 1 h 45 min and 353 Wh, with the track laid over the plan."],
     ],
     prose: [
       "A full-stack simulator for an autonomous underwater vehicle, flying a torpedo-class sub through the real ocean. A deterministic six-degree-of-freedom core models the vehicle with Fossen-style hydrodynamics (added mass, Coriolis coupling, quadratic damping and buoyant restoring moments), integrated at 200 Hz with classic RK4 for stability.",
-      "It uses real data: GMT earth_relief bathymetry and HYCOM ocean currents, sampled live, so real currents push the sub off course. An energy-aware planner routes along great circles and falls back to A* to avoid land, and a PID controller with derivative-on-measurement keeps the sub on its line. The whole mission is precomputed at about 125× real time, so you can scrub the full timeline as soon as you hit plan. A MapLibre browser client shows georeferenced bathymetry, current vectors and live telemetry streamed over SSE.",
+      "It uses real data: GMT earth_relief bathymetry and HYCOM ocean currents, sampled at the sub's position every step, so real currents push it off course. An energy-aware planner routes along great circles and falls back to A* to avoid land, and PID control keeps the sub on its line. The whole mission is computed ahead at over 100× real time, so you can scrub the full timeline as soon as you hit Plan. A MapLibre client shows bathymetry, current vectors and live telemetry streamed over SSE.",
+    ],
+    decisions: [
+      ["Precompute, then replay", "Pressing Plan runs the whole mission's physics as fast as the CPU allows and records a snapshot every 0.1 s. Play just moves a cursor through the recording, so you can scrub to any moment, even ones you haven't watched yet."],
+      ["Straight line first, detour only for land", "The planner checks whether the great-circle route crosses land. Only if it does, it runs A* on a local grid, shortcuts the path and resamples it every 30 m for the controller."],
+      ["RK4, not Euler", "Buoyancy and quadratic damping make pitch and roll lightly damped, and Euler integration goes unstable at any practical step size. RK4 at 200 Hz stays stable."],
+      ["Currents act through drag", "Damping is computed from the sub's velocity relative to the water, so a current changes how the vehicle behaves instead of just nudging where it ends up."],
+      ["Real data in a compact format", "An offline tool turns GMT bathymetry and HYCOM currents into small binary grids, so the C++ server never depends on NetCDF. Outside the data, it falls back to procedural terrain and currents."],
+      ["No kick at waypoints", "The PID loops take the derivative of the measurement rather than the error, so the jump in setpoint at each waypoint doesn't jolt the controls."],
     ],
     flow: [
-      ["Ocean data", "GMT bathymetry and HYCOM currents, sampled live."],
-      ["Plan", "Energy-aware great-circle routes, A* around land."],
-      ["Control", "PID with derivative-on-measurement holds the line."],
-      ["Simulate", "Six-degree-of-freedom hydrodynamics, RK4 at 200 Hz."],
-      ["Replay", "Precomputed at ~125×, streamed to MapLibre over SSE."],
+      ["Pick a route", "Click a start and a goal on the map."],
+      ["Plan", "A great-circle route, or an A* detour around land, with a waypoint every 30 m."],
+      ["Precompute", "Six-degree-of-freedom physics with RK4 at 200 Hz, sampling real depth and currents every step."],
+      ["Replay", "A cursor moves through the recording at 0.5× to 16×."],
+      ["Stream", "Server-Sent Events push the state to the browser about 30 times a second."],
+      ["Render", "2D and 3D maps, live telemetry and a timeline you can scrub."],
     ],
     concepts: ["Physics simulation", "Numerical methods", "Pathfinding", "Control systems", "Geospatial", "Real-time streaming"],
     stack: ["C++17", "Eigen", "TypeScript", "MapLibre GL", "SSE"],
@@ -569,21 +783,36 @@ const PROJECTS = [
   {
     id: "concordia", name: "Concordia", tagline: "Matchmaking on substance", hue: 62,
     status: "Open source", year: "2025", role: "Creator",
-    lede: "Matchmaking based on what people actually write: open-ended answers, read by an LLM and scored with reasons.",
+    lede: "Matchmaking based on what people actually write. An LLM reads open-ended answers and decides who you see first.",
     measures: null,
+    shots: [
+      ["swipe", 2000, 1141, "Swiping right: the card tilts and the LIKE stamp fades in. The map beside it finds places nearby."],
+      ["prompt", 1640, 1240, "One open-ended question at a time. Answer honestly, skip freely."],
+      ["match", 2000, 1141, "A like that goes both ways becomes a match."],
+    ],
+    shotsNote: "Sample profiles, not real people.",
     prose: [
-      "A matchmaking platform that pairs people on substance instead of snap judgments. People answer open-ended questions about how they live and love. An LLM agent reads the answers and gives each pair a compatibility score with an explanation, and the results become a ranked feed of people worth meeting.",
-      "The backend is a C++ service built on Drogon, with JWT auth and a migration-managed relational schema. A Python FastAPI agent does the LLM scoring. The frontend is React, Vite and Tailwind, with Framer Motion for the swipe cards.",
+      "A matchmaking app that pairs people on substance instead of snap judgments. People answer open-ended questions about how they live and love. An LLM reads the answers and scores every pair from 0 to 1 with a one-sentence reason, and the best matches rise to the top of your feed.",
+      "The backend is a C++ service on Drogon, with hand-written auth and SQLite. A separate Python service does the scoring with Gemini 2.0 Flash. The frontend is React, Vite and Tailwind, with Framer Motion for the swipe cards.",
+    ],
+    decisions: [
+      ["Ask, don't infer", "The first version guessed people's gender, education and politics from outside data. All of it, 683 lines, was deleted the same day and replaced with an optional form people fill in themselves."],
+      ["Scoring stays off the main path", "Saving an answer pings a separate Python service and returns right away. The LLM work happens in the background, so the app never waits on it."],
+      ["A score and a reason", "The model returns a score from 0 to 1 and one sentence explaining it, weighing values, lifestyle, communication style and dealbreakers. Each person's top three are kept."],
+      ["Ranked, but nobody hidden", "Your feed shows scored matches first, highest first, then everyone else. People you've already liked or passed drop out."],
+      ["One question at a time", "Prompts come in random order, one at a time, and skipping is fine, so nobody faces a wall of ten questions."],
+      ["Auth written by hand", "Passwords are hashed with PBKDF2 at 100,000 rounds and compared in constant time. Sessions are signed JWTs, checked on every API route."],
     ],
     flow: [
-      ["Answer", "Open-ended questions about how you live and love."],
-      ["Read", "A FastAPI LLM agent reads the free-text answers."],
-      ["Score", "A compatibility score for each pair, with reasons."],
-      ["Serve", "C++ on Drogon, JWT auth, PostgreSQL."],
-      ["Swipe", "A ranked card feed in React and Framer Motion."],
+      ["Answer", "Open-ended prompts and an optional profile form."],
+      ["Store", "The C++ API checks the token and saves to SQLite."],
+      ["Score", "A Python service asks Gemini to score each pair, with a reason."],
+      ["Keep the best", "Each person's top three matches are saved."],
+      ["Rank", "The feed shows scored matches first."],
+      ["Swipe", "Like or pass. A like both ways is a match."],
     ],
-    concepts: ["Full-stack", "Databases", "LLMs", "Auth and security", "Recommendation"],
-    stack: ["C++", "Drogon", "Python", "FastAPI", "React", "PostgreSQL"],
+    concepts: ["Full-stack", "LLMs", "Recommendation", "Auth and security", "Databases"],
+    stack: ["C++", "Drogon", "SQLite", "Python", "FastAPI", "Gemini", "React"],
     primary: ["View source", "https://github.com/yaf-coder/concordia"],
   },
 ];
@@ -617,6 +846,66 @@ const detail = document.getElementById("detail");
 const $ = (id) => document.getElementById(id);
 let current = 0, openFrom = null, animating = false;
 
+// ---------------------------------------------------------------- showcase
+const shotSrc = (p, s) => `work/${p.id}/${s[0]}.jpg`;
+const shotHTML = (p, s, k) => `
+  <figure class="shot">
+    <button type="button" data-shot="${k}" aria-label="Enlarge: ${esc(s[3])}">
+      <img src="${shotSrc(p, s)}" width="${s[1]}" height="${s[2]}" alt="${esc(s[3])}" loading="lazy" decoding="async" />
+    </button>
+    <figcaption>${esc(s[3])}</figcaption>
+  </figure>`;
+
+const fmtX = (v) => (v < 10 ? v.toFixed(1) : Math.round(v)) + "×";
+const fmtNs = (v) => (v < 100 ? v.toFixed(1) : Math.round(v).toLocaleString("en-US")) + " ns";
+
+function chartHTML(c) {
+  const rows = c.rows.map(([n, py, cc]) => ({ n, py, cc, x: py / cc })).sort((a, b) => b.x - a.x);
+  const top = rows[0], under = rows.filter((r) => r.x < 1);
+  const pct = (v) => `${(Math.min(v, c.max) / c.max) * 100}%`;
+  const bars = rows.map((r, i) => {
+    const label = r === top || r.x < 1;
+    return `
+      <div class="b-label" style="grid-row:${i + 1}">${esc(r.n)}</div>
+      <div class="b-track" style="grid-row:${i + 1}" tabindex="0" data-i="${i}"
+           aria-label="${esc(r.n)}: ${fmtX(r.x)} ${r.x < 1 ? "as fast as" : "faster than"} SimPy">
+        <span class="b-bar" style="width:${pct(r.x)}"></span>${label ? `<span class="b-val">${fmtX(r.x)}${r.x < 1 ? " (slower)" : ""}</span>` : ""}
+      </div>`;
+  }).join("");
+  const grid = c.ticks.map((t) => `<i style="left:${pct(t)}"></i>`).join("") +
+    `<i class="ref" style="left:${pct(1)}"><span>1× = same as SimPy</span></i>`;
+  const axis = c.ticks.map((t) => `<span style="left:${pct(t)}">${t}×</span>`).join("");
+  const table = rows.map((r) => `<tr><td>${esc(r.n)}</td><td>${fmtNs(r.py)}</td><td>${fmtNs(r.cc)}</td><td>${fmtX(r.x)}</td></tr>`).join("");
+  return `
+    <div class="chart" data-rows='${esc(JSON.stringify(rows))}'>
+      <h4 class="chart-title">${esc(c.title)}</h4>
+      <p class="chart-sub">${esc(c.sub)}</p>
+      <div class="bars">
+        <div class="b-grid" aria-hidden="true">${grid}</div>
+        ${bars}
+        <div class="b-axis" style="grid-row:${rows.length + 1}" aria-hidden="true">${axis}</div>
+        <div class="b-tip" role="status"></div>
+      </div>
+      <details class="b-table"><summary>Show as a table</summary>
+        <table><thead><tr><th>Primitive</th><th>SimPy</th><th>SimpyC</th><th>Speedup</th></tr></thead><tbody>${table}</tbody></table>
+      </details>
+    </div>`;
+}
+
+function showHTML(p) {
+  if (p.chart) {
+    const t = p.trace;
+    return `<div class="shots">${chartHTML(p.chart)}
+      <figure class="shot"><pre class="term"><span class="cmd">$ ${esc(t.cmd)}</span>\n${t.lines.map(esc).join("\n")}</pre>
+      <figcaption>${esc(t.cap)}</figcaption></figure></div>`;
+  }
+  if (!p.shots) return "";
+  const [lead, ...rest] = p.shots;
+  return `<div class="shots">${shotHTML(p, lead, 0)}
+    ${rest.length ? `<div class="row">${rest.map((s, k) => shotHTML(p, s, k + 1)).join("")}</div>` : ""}
+    ${p.shotsNote ? `<p class="shots-note">${esc(p.shotsNote)}</p>` : ""}</div>`;
+}
+
 function fill(i) {
   const p = PROJECTS[i];
   for (const decl of paletteVars(p).split(";")) { const [k, v] = decl.split(":"); detail.style.setProperty(k, v); }
@@ -642,7 +931,11 @@ function fill(i) {
     `<div><div class="label">${l}</div><div class="val">${v ? esc(v) : `<span class="tbd" title="placeholder">add ${ph.toLowerCase()}</span>`}</div></div>`).join("");
   $("dGrid").classList.toggle("solo", !p.measures);
   $("dMeasures").innerHTML = (p.measures || []).map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("show").hidden = !p.shots && !p.chart;
+  $("dShow").innerHTML = showHTML(p);
   $("dProse").innerHTML = p.prose.map((t) => `<p>${esc(t)}</p>`).join("");
+  $("decide").hidden = !p.decisions;
+  $("dDecide").innerHTML = (p.decisions || []).map(([h, t]) => `<li><h4>${esc(h)}</h4><p>${esc(t)}</p></li>`).join("");
   $("dFlow").innerHTML = (p.flow || []).map(([h, t]) => `<li><h4>${esc(h)}</h4><p>${esc(t)}</p></li>`).join("");
   $("dChips").innerHTML =
     `<div><h4>Concepts</h4><p>${p.concepts.map(esc).join(", ")}</p></div>` +
@@ -720,7 +1013,60 @@ detail.addEventListener("click", (e) => {
   if (j) { e.preventDefault(); $(j.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" }); }
 });
 detail.addEventListener("scroll", () => detail.classList.toggle("scrolled", detail.scrollTop > 40));
+// ---------------------------------------------------------------- screenshot viewer
+const lb = $("lightbox");
+let lbAt = 0, lbFrom = null;
+function showShot(k) {
+  const p = PROJECTS[current], s = p.shots[k];
+  lbAt = k;
+  $("lbImg").src = shotSrc(p, s);
+  $("lbImg").alt = s[3];
+  $("lbCap").textContent = s[3];
+}
+function openShot(k, from) {
+  lbFrom = from;
+  showShot(k);
+  lb.classList.add("on");
+  $("lbClose").focus();
+}
+function closeShot() {
+  lb.classList.remove("on");
+  if (lbFrom) lbFrom.focus();
+}
+detail.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-shot]");
+  if (b) openShot(+b.dataset.shot, b);
+});
+lb.addEventListener("click", (e) => { if (e.target !== $("lbImg")) closeShot(); });
+
+// ---------------------------------------------------------------- chart tooltip
+function chartTip(e) {
+  const t = e.target.closest(".b-track");
+  if (!t) return;
+  const bars = t.closest(".bars"), tip = bars.querySelector(".b-tip");
+  const r = JSON.parse(t.closest(".chart").dataset.rows)[+t.dataset.i];
+  tip.innerHTML = `<b>${esc(r.n)}: ${fmtX(r.x)}${r.x < 1 ? " (slower)" : ""}</b>SimPy ${fmtNs(r.py)} · SimpyC ${fmtNs(r.cc)} per operation`;
+  const bb = bars.getBoundingClientRect(), tb = t.getBoundingClientRect(), bar = t.querySelector(".b-bar").getBoundingClientRect();
+  const left = Math.min(bar.right - bb.left + 14, bb.width - tip.offsetWidth);
+  tip.style.left = `${Math.max(0, left)}px`;
+  tip.style.top = `${tb.top - bb.top - tip.offsetHeight - 4}px`;
+  tip.classList.add("on");
+}
+const hideTip = (e) => { const b = e.target.closest(".bars"); if (b) b.querySelector(".b-tip").classList.remove("on"); };
+detail.addEventListener("pointerover", chartTip);
+detail.addEventListener("focusin", chartTip);
+detail.addEventListener("pointerout", (e) => { if (e.target.closest(".b-track") && !e.relatedTarget?.closest?.(".b-track")) hideTip(e); });
+detail.addEventListener("focusout", hideTip);
+
 addEventListener("keydown", (e) => {
+  if (lb.classList.contains("on")) {
+    const n = PROJECTS[current].shots.length;
+    if (e.key === "Escape") closeShot();
+    if (e.key === "ArrowRight") showShot((lbAt + 1) % n);
+    if (e.key === "ArrowLeft") showShot((lbAt - 1 + n) % n);
+    if (e.key === "Tab") e.preventDefault();   // keep focus on Close while the viewer is open
+    return;
+  }
   if (!detail.classList.contains("open")) return;
   if (e.key === "Escape") close();
   if (e.key === "ArrowRight") go(1);
