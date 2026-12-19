@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup — projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0b1633;
+    --ink-2: #13224a;
+    --ink-soft: rgba(11, 22, 51, 0.62);
+    --pink: #f4667f;
+    --pink-deep: #e04866;
+    --glass: rgba(255, 255, 255, 0.46);
+    --glass-hi: rgba(255, 255, 255, 0.66);
+    --glass-line: rgba(255, 255, 255, 0.75);
+    --pad: 6.6vw;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Urbanist", system-ui, sans-serif;
+    color: var(--ink);
+    background: #dcebfb;
+    overflow-x: hidden;
+  }
+  body.locked { overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  a { color: inherit; }
+
+  /* ---------- Page backdrop: the hero's sky, kept light so glass tiles read ---------- */
+  .sky {
+    position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(60% 50% at 15% 8%, rgba(255,255,255,0.95), transparent 70%),
+      radial-gradient(55% 45% at 100% 100%, rgba(120, 150, 230, 0.35), transparent 70%),
+      linear-gradient(180deg, #e8f3fe 0%, #dcebfc 40%, #c9ddf7 100%);
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.10;
+    mix-blend-mode: overlay;
+  }
+
+  /* ---------- Nav (same as home) ---------- */
+  .nav {
+    position: relative; z-index: 5;
+    height: 13vh; min-height: 84px;
+    display: flex; align-items: center;
+    padding-left: var(--pad);
+    gap: 3.4vw;
+    font-size: clamp(13px, 0.95vw, 15px);
+    font-weight: 500;
+  }
+  .nav .mark { font-weight: 600; letter-spacing: -0.01em; margin-right: 2.6vw; }
+  .nav a { text-decoration: none; position: relative; }
+  .nav a:not(.mark)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .nav a:not(.mark):hover::after, .nav a.active::after { transform: scaleX(1); }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    position: relative;
+    padding: 5vh var(--pad) 7vh;
+    min-height: 44vh;
+  }
+  .eyebrow {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .intro h1 {
+    margin-top: 2.2vh;
+    font-size: clamp(52px, 6.4vw, 108px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: #070f2a;
+  }
+  .light { display: block; font-weight: 300; }
+  .bold  { display: block; font-weight: 700; font-style: italic; letter-spacing: -0.03em; }
+  .intro .sub {
+    margin-top: 3vh; max-width: 38vw;
+    font-size: clamp(15px, 1.22vw, 19px); line-height: 1.5; font-weight: 500;
+    color: var(--ink-2);
+  }
+  /* the home sphere, small, at the top right behind its glass */
+  .intro-art {
+    position: absolute; z-index: -1;
+    right: 9vw; top: -9vh;
+    height: 50vh; display: flex;
+  }
+  .intro-orb { height: 100%; aspect-ratio: 1 / 2; background-size: 100% 100%; }
+  .flutes { position: absolute; display: flex; pointer-events: none; }
+  .flutes i {
+    display: block; height: 100%;
+    backdrop-filter: blur(10px) saturate(1.3);
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+    background: linear-gradient(90deg, rgba(10, 25, 80, 0.10), rgba(255,255,255,0.0) 35%, rgba(255,255,255,0.22));
+    border-left: 1px solid rgba(255, 255, 255, 0.55);
+  }
+  .intro-art .flutes { position: relative; height: 100%; }
+
+  /* ---------- Project tiles ---------- */
+  .list {
+    padding: 0 var(--pad) 14vh;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .tile {
+    --accent: hsl(346 85% 66%);
+    position: relative; overflow: hidden;
+    display: grid;
+    grid-template-columns: 68px minmax(240px, 1.35fr) minmax(220px, 1.25fr) minmax(150px, 0.8fr) 260px;
+    align-items: center;
+    height: 128px;
+    padding-left: 30px;
+    border-radius: 20px;
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 12px 40px rgba(25, 45, 110, 0.08);
+    transition: transform .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
+    width: 100%;
+  }
+  .tile:hover, .tile:focus-visible {
+    transform: translateY(-2px);
+    background: var(--glass-hi);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 50px rgba(25, 45, 110, 0.14);
+    outline: none;
+  }
+  .tile .idx {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+  .tile .name {
+    display: block;
+    font-size: clamp(30px, 2.6vw, 42px); font-weight: 600;
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .tile .tagline {
+    display: block; margin-top: 8px;
+    font-size: clamp(14px, 1.1vw, 17px); font-style: italic; font-weight: 600;
+    color: var(--ink-2); opacity: 0.8;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    padding: 6px 11px; border-radius: 999px;
+    border: 1px solid rgba(11, 22, 51, 0.16);
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.35);
+    white-space: nowrap;
+  }
+  .chip.fill {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--accent) 18%, white);
+    color: color-mix(in srgb, var(--accent) 45%, #0b1633);
+  }
+  .tile .stat b {
+    display: block;
+    font-size: clamp(26px, 2.1vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1;
+  }
+  .tile .stat small {
+    display: block; margin-top: 6px;
+    font-size: 13px; font-weight: 500; color: var(--ink-soft); line-height: 1.3;
+    max-width: 180px;
+  }
+  /* the project's sphere, sitting in the right end of the tile behind its own glass */
+  .tile .art { position: relative; height: 100%; }
+  .tile .orb {
+    position: absolute; top: 50%; left: 44px;
+    width: 112px; height: 224px;
+    transform: translateY(-50%);
+    background-size: 100% 100%;
+    transition: transform .5s var(--ease);
+  }
+  .tile:hover .orb { transform: translateY(-50%) translateX(-6px) scale(1.04); }
+  .tile .flutes { left: 0; top: 0; height: 100%; }
+  .tile .open {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 6px 18px rgba(25, 45, 110, 0.18);
+    font-size: 18px;
+    transition: transform .35s var(--ease), background .35s var(--ease);
+  }
+  .tile:hover .open { transform: translateY(-50%) rotate(-90deg); background: #fff; }
+
+  /* ---------- Expanded case study ---------- */
+  .detail {
+    position: fixed; inset: 0; z-index: 20;
+    overflow-y: auto; overscroll-behavior: contain;
+    background: #e3effc;
+    visibility: hidden;
+  }
+  .detail.open { visibility: visible; }
+  .d-hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; }
+  .d-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .d-bar {
+    position: sticky; top: 0; z-index: 10;
+    height: 0;  /* overlays the hero; becomes glass once scrolled */
+  }
+  .d-bar-inner {
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 84px; padding: 0 var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
+  }
+  .detail.scrolled .d-bar-inner {
+    background: rgba(235, 244, 253, 0.7);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.8), 0 10px 30px rgba(25, 45, 110, 0.06);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 42px; padding: 0 18px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid var(--glass-line);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    font-size: 14px; font-weight: 600;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .pill:hover { background: #fff; }
+  .pager { display: flex; align-items: center; gap: 10px; }
+  .pager .count { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-soft); margin-right: 6px; }
+  .pager .pill { width: 42px; padding: 0; justify-content: center; }
+  .d-bar .bar-name { font-weight: 700; font-style: italic; opacity: 0; transition: opacity .3s ease; }
+  .detail.scrolled .bar-name { opacity: 1; }
+
+  .d-copy {
+    position: absolute; z-index: 2;
+    left: var(--pad); top: 19vh; width: 46vw;
+  }
+  .d-copy .eyebrow { color: rgba(11, 22, 51, 0.6); }
+  .d-copy h2 {
+    margin-top: 2vh;
+    font-size: clamp(64px, 8.4vw, 140px); line-height: 0.95; letter-spacing: -0.045em;
+    color: #070f2a;
+  }
+  .d-copy h2 .bold { font-size: 0.4em; letter-spacing: -0.02em; margin-top: 0.25em; }
+  .d-copy .lede {
+    margin-top: 3.2vh; max-width: 34vw;
+    font-size: clamp(15px, 1.22vw, 19px); line-height: 1.5; font-weight: 500; color: var(--ink-2);
+  }
+  .actions { margin-top: 4vh; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 28px; border-radius: 6px;
+    background: linear-gradient(180deg, #f8788e, var(--pink-deep));
+    color: #fff; text-decoration: none;
+    font-weight: 600; font-size: clamp(15px, 1.15vw, 17px);
+    box-shadow: 0 10px 28px rgba(224, 72, 102, 0.35), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .2s ease;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .cta.ghost {
+    background: rgba(255, 255, 255, 0.55); color: var(--ink);
+    border: 1px solid var(--glass-line); box-shadow: none;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .d-meta {
+    position: absolute; z-index: 2;
+    left: var(--pad); bottom: 7vh;
+    display: flex; gap: 4.2vw;
+    max-width: 48vw;   /* stays clear of the glass */
+    color: #fff;
+  }
+  .d-meta > div { flex: none; white-space: nowrap; }
+  .d-meta > div:last-child { flex: 1 1 auto; min-width: 0; white-space: normal; }
+  .d-meta .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.8;
+  }
+  .d-meta .val { margin-top: 1.2vh; font-size: clamp(17px, 1.45vw, 23px); font-weight: 600; letter-spacing: -0.01em; }
+  .tbd { opacity: 0.55; border-bottom: 1px dashed currentColor; }
+
+  .reveal { opacity: 0; transform: translateY(14px); }
+  .detail.shown .reveal { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s var(--ease); }
+  .detail.shown .reveal:nth-child(2) { transition-delay: .06s; }
+  .detail.shown .reveal:nth-child(3) { transition-delay: .12s; }
+  .detail.shown .reveal:nth-child(4) { transition-delay: .18s; }
+  .detail.shown .reveal:nth-child(5) { transition-delay: .24s; }
+
+  .d-body {
+    position: relative;
+    padding: 12vh var(--pad) 10vh;
+    background:
+      radial-gradient(50% 40% at 85% 0%, rgba(255,255,255,0.85), transparent 70%),
+      linear-gradient(180deg, #e7f1fd, #d7e7fa 70%, #cfe1f8);
+  }
+  .section { display: grid; grid-template-columns: 22vw 1fr; gap: 3vw; margin-bottom: 14vh; }
+  .section > header .num { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-soft); }
+  .section > header h3 {
+    margin-top: 10px;
+    font-size: clamp(28px, 2.6vw, 42px); letter-spacing: -0.03em; line-height: 1.02;
+  }
+  .section > header h3 .light, .section > header h3 .bold { display: block; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14vh; }
+  .stat-card {
+    padding: 28px 26px 26px;
+    border-radius: 20px;
+    background: var(--glass); border: 1px solid var(--glass-line);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 40px rgba(25, 45, 110, 0.07);
+  }
+  .stat-card b {
+    display: block;
+    font-size: clamp(38px, 3.6vw, 60px); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+  }
+  .stat-card b::after {
+    content: ""; display: block; width: 28px; height: 3px; border-radius: 2px;
+    margin-top: 16px; background: var(--accent);
+  }
+  .stat-card span { display: block; margin-top: 14px; font-size: 15px; line-height: 1.45; font-weight: 500; color: var(--ink-2); }
+
+  .prose p {
+    max-width: 760px;
+    font-size: clamp(17px, 1.3vw, 20px); line-height: 1.7; font-weight: 500; color: var(--ink-2);
+  }
+  .prose p + p { margin-top: 1.4em; }
+  .prose p:first-child { font-size: clamp(21px, 1.75vw, 27px); line-height: 1.5; color: var(--ink); font-weight: 500; }
+
+  .flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; counter-reset: step; }
+  .node {
+    position: relative;
+    padding: 22px 22px 24px;
+    margin-right: 26px;
+    border-radius: 18px;
+    background: var(--glass); border: 1px solid var(--glass-line);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  .node:last-child { margin-right: 0; }
+  .node::before {
+    counter-increment: step; content: counter(step, decimal-leading-zero);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .node:not(:last-child)::after {
+    content: "→"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%);
+    font-size: 16px; color: var(--ink-soft);
+  }
+  .node h4 { margin-top: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .node p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; font-weight: 500; color: var(--ink-soft); }
+
+  .chip-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .chip-groups .label { font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+  .chip-groups .chip { font-size: 14px; padding: 9px 15px; }
+
+  .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; height: 62vh; min-height: 420px; }
+  .frame {
+    position: relative; border-radius: 20px; overflow: hidden;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.0) 0 14px, rgba(255,255,255,0.28) 14px 15px),
+      linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, #dfeafb), #c9dcf6);
+    border: 1px solid var(--glass-line);
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .frame:first-child { grid-row: 1 / 3; }
+
+  .next { margin-top: 2vh; }
+  .next .eyebrow { margin-bottom: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .tile .orb, .tile .open, .reveal { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="grain"></div>
+
+  <nav class="nav">
+    <a class="mark" href="index.html">Yafee Khan</a>
+    <a href="index.html">About</a>
+    <a class="active" href="projects.html">Projects</a>
+    <a href="#">Directory</a>
+    <a href="#">Resume</a>
+  </nav>
+
+  <section class="intro">
+    <div class="intro-art" aria-hidden="true">
+      <div class="flutes"><i style="width:3.2vh"></i><i style="width:2.2vh"></i><i style="width:3vh"></i><i style="width:1.4vh"></i></div>
+      <div class="intro-orb" id="introOrb"></div>
+    </div>
+    <div class="eyebrow">Selected work · 05</div>
+    <h1><span class="light">Selected</span><span class="bold">Work</span></h1>
+    <p class="sub">Five projects, flagship first. Open one for the whole story: what it does, how it works, and what it runs on.</p>
+  </section>
+
+  <section class="list" id="list"></section>
+
+  <!-- Full-screen case study (one instance, filled per project) -->
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dName">
+    <div class="d-bar">
+      <div class="d-bar-inner">
+        <button class="pill" id="close">← All projects</button>
+        <span class="bar-name" id="barName"></span>
+        <div class="pager">
+          <span class="count" id="count">01 / 05</span>
+          <button class="pill" id="prev" aria-label="Previous project">‹</button>
+          <button class="pill" id="next" aria-label="Next project">›</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="d-hero">
+      <canvas id="dArt" aria-hidden="true"></canvas>
+      <div class="d-copy">
+        <div class="eyebrow reveal" id="dEyebrow"></div>
+        <h2 class="reveal" id="dName"></h2>
+        <p class="lede reveal" id="dLede"></p>
+        <div class="actions reveal" id="dActions"></div>
+      </div>
+      <div class="d-meta reveal" id="dMeta"></div>
+    </section>
+
+    <section class="d-body">
+      <div class="stats" id="dStats"></div>
+
+      <div class="section" id="overview">
+        <header><div class="num">01</div><h3><span class="light">The</span><span class="bold">Overview</span></h3></header>
+        <div class="prose" id="dProse"></div>
+      </div>
+
+      <div class="section" id="how">
+        <header><div class="num">02</div><h3><span class="light">How it</span><span class="bold">Works</span></h3></header>
+        <div class="flow" id="dFlow"></div>
+      </div>
+
+      <div class="section" id="built">
+        <header><div class="num">03</div><h3><span class="light">Built</span><span class="bold">With</span></h3></header>
+        <div class="chip-groups" id="dChips"></div>
+      </div>
+
+      <div class="section">
+        <header><div class="num">04</div><h3><span class="light">In</span><span class="bold">Motion</span></h3></header>
+        <div class="gallery">
+          <div class="frame">Placeholder · demo video</div>
+          <div class="frame">Placeholder · screenshot</div>
+          <div class="frame">Placeholder · screenshot</div>
+        </div>
+      </div>
+
+      <div class="next">
+        <div class="eyebrow">Next project</div>
+        <div id="dNext"></div>
+      </div>
+    </section>
+  </div>
+
+<script src="sphere.js"></script>
+<script>
+// ---------------------------------------------------------------- content
+// Copy is drawn from the current site's project data. Anything marked tbd is a placeholder.
+const PROJECTS = [
+  {
+    id: "matrix", name: "Matrix", tagline: "the AI that never forgets", hue: 0,
+    rank: "Flagship", status: "Private beta", year: null, role: null,
+    tags: ["Personal AI", "Memory", "Invite-only"],
+    stat: ["∞", "memory across every conversation"],
+    lede: "An AI companion with truly infinite memory. It remembers your world, so you never start from scratch.",
+    stats: [
+      ["∞", "Memory that carries from one day to the next"],
+      ["0", "Times you have to repeat yourself"],
+      ["3", "Places it lives: your calendar, email and daily routine"],
+      ["Beta", "Live now, private and invite-only"],
+    ],
+    prose: [
+      "An AI companion with truly infinite memory. Every conversation, every detail, every preference — Matrix weaves it into a living memory of your world that carries seamlessly from one day to the next. You never start from scratch, and you never repeat yourself.",
+      "Most assistants forget the moment you close the tab. Matrix doesn't. It quietly learns who you are, connects the dots across everything you've ever told it, and grows more useful the longer you use it — a second brain that actually remembers your life instead of resetting every session.",
+      "Wired into your calendar, email, and daily routine, it turns scattered context into something that finally feels like it knows you — anticipating what you need before you ask. Currently live in a private, invite-only beta.",
+    ],
+    flow: [
+      ["Talk", "Tell it anything, the way you'd tell a friend."],
+      ["Remember", "Every detail joins a living memory of your world."],
+      ["Connect", "It links the dots across everything you've shared."],
+      ["Anticipate", "It surfaces what you need before you ask."],
+    ],
+    concepts: ["Personal AI", "Long-term memory", "Assistants"],
+    stack: null,               // flagship: sell, don't spec
+    primary: ["Request an invite", "#"],
+  },
+  {
+    id: "veritas", name: "Veritas", tagline: "hallucination-proof research", hue: -32,
+    rank: "Tartan Hacks winner", status: "Winner · Tartan Hacks", year: null, role: null,
+    tags: ["LLM Pipelines", "Retrieval / RAG", "Claim Verification"],
+    stat: ["0", "hallucinated claims, every line sourced"],
+    lede: "A literature-review engine where every sentence traces back to a real quote in a real paper.",
+    stats: [
+      ["0", "Hallucinated claims: every assertion links to its source"],
+      ["4", "Stages: extract, refine, verify, synthesize"],
+      ["2", "Outputs: a full literature review and an executive summary"],
+      ["MCP", "Server bridging the agent to academic databases"],
+    ],
+    prose: [
+      "A literature-review engine built on one uncompromising rule: every sentence it writes must trace back to a real quote in a real paper. Veritas turns a research question into a fully-sourced review with zero hallucinated claims — each assertion links straight to the passage that backs it, surfaced in expandable source cards. Winner at Tartan Hacks.",
+      "Under the hood, a streaming FastAPI pipeline discovers candidate papers, ranks them with LLM relevance scoring, and then runs a multi-stage chain — quote extraction, quote refinement, claim verification, and synthesis — that emits both a full literature review and an executive summary. An MCP server bridges the agent to academic databases, and drag-and-dropped PDFs become the evidence base when you bring your own sources.",
+    ],
+    flow: [
+      ["Discover", "Find candidate papers, or use the PDFs you drop in."],
+      ["Rank", "LLM relevance scoring sorts the evidence."],
+      ["Extract", "Pull the exact quotes that matter."],
+      ["Verify", "Refine quotes and check every claim against them."],
+      ["Synthesize", "Stream a sourced review and an executive summary."],
+    ],
+    concepts: ["Multi-Agent", "LLM Pipelines", "Retrieval / RAG", "NLP", "Claim Verification", "Full-Stack"],
+    stack: ["React", "Vite", "FastAPI", "Python", "LLM pipelines", "MCP"],
+    primary: ["View source", "https://github.com/yaf-coder/veritas"],
+  },
+  {
+    id: "simpyc", name: "SimpyC", tagline: "discrete-event simulation in C", hue: 38,
+    rank: "Systems", status: "Open source", year: null, role: null,
+    tags: ["Systems Programming", "Concurrency", "Performance"],
+    stat: ["21.9×", "faster than reference SimPy"],
+    lede: "SimPy's discrete-event core, rewritten from the ground up in pure C and hand-written assembly.",
+    stats: [
+      ["21.9×", "Faster than reference SimPy"],
+      ["15×", "Less peak memory"],
+      ["~18×", "Geometric-mean speedup across 15 primitives"],
+      ["~13", "Instructions per context switch, no syscalls"],
+    ],
+    prose: [
+      "A ground-up rewrite of SimPy's discrete-event simulation core in pure C. It keeps the elegant process-based model — write processes as plain functions that yield events and let the scheduler run them in virtual time — but tears out the Python runtime and replaces it with hand-tuned systems code.",
+      "The engine runs on a flat-array binary min-heap event queue, hand-written stack-switching coroutines with dedicated assembly for AArch64 and x86-64 (each context switch is ~13 instructions — no ucontext, no syscalls), and pool allocators that reach zero heap allocations per yield in steady state. The payoff: 21.9× faster than reference SimPy, 15× less peak memory, and an ~18× geometric-mean speedup across all fifteen measured primitives.",
+    ],
+    flow: [
+      ["Process", "A plain C function that yields events."],
+      ["Schedule", "A flat-array binary min-heap orders virtual time."],
+      ["Switch", "Stack-switching coroutines in AArch64 / x86-64 asm."],
+      ["Allocate", "Pool allocators: zero heap allocations per yield."],
+    ],
+    concepts: ["Systems Programming", "Data Structures", "Algorithms", "Concurrency", "Performance Optimization", "Simulation"],
+    stack: ["C", "x86-64 / ARM64 asm", "coroutines", "allocators"],
+    primary: ["View source", "https://github.com/yaf-coder/simpyc"],
+  },
+  {
+    id: "swordfish", name: "Swordfish", tagline: "autonomous submarine simulator", hue: -62,
+    rank: "Simulation", status: "Open source", year: null, role: null,
+    tags: ["Physics Simulation", "Control Systems", "Geospatial"],
+    stat: ["~125×", "real-time mission replay"],
+    lede: "A torpedo-class autonomous sub, flown through the real ocean by a deterministic six-degree-of-freedom core.",
+    stats: [
+      ["6-DOF", "Fossen-style hydrodynamics"],
+      ["200 Hz", "Classic RK4 integration"],
+      ["~125×", "Real-time: the whole mission, precomputed and scrubbable"],
+      ["2", "Real datasets: GMT bathymetry and HYCOM currents"],
+    ],
+    prose: [
+      "A full-stack autonomous underwater vehicle simulator that flies a torpedo-class sub through the real ocean. A deterministic six-degree-of-freedom core models the vehicle with Fossen-style hydrodynamics — added mass, Coriolis coupling, quadratic damping, and buoyant restoring moments — integrated at 200 Hz with classic RK4 for rock-solid stability.",
+      "It runs on real-world data: GMT earth_relief bathymetry and HYCOM ocean-current fields, sampled live so real currents actually push the sub off-course. An energy-aware planner routes by great circle and falls back to A* land-avoidance, a PID flight controller with derivative-on-measurement holds the line, and a precompute-then-replay engine simulates the entire mission at ~125× real-time so the whole timeline is scrubbable the instant you hit plan. A MapLibre browser client renders georeferenced bathymetry, current vectors, and live telemetry streamed over SSE.",
+    ],
+    flow: [
+      ["Ocean data", "GMT bathymetry and HYCOM currents, sampled live."],
+      ["Plan", "Energy-aware great-circle routing, A* around land."],
+      ["Control", "PID with derivative-on-measurement holds the line."],
+      ["Simulate", "6-DOF hydrodynamics, RK4 at 200 Hz."],
+      ["Replay", "Precomputed at ~125×, streamed to MapLibre over SSE."],
+    ],
+    concepts: ["Physics Simulation", "Numerical Methods", "Pathfinding", "Control Systems", "Geospatial", "Real-Time Streaming"],
+    stack: ["C++17", "Eigen", "TypeScript", "MapLibre GL", "SSE", "A*"],
+    primary: ["View source", "https://github.com/yaf-coder/swordfish"],
+  },
+  {
+    id: "concordia", name: "Concordia", tagline: "matchmaking on substance", hue: 62,
+    rank: "Full-stack", status: "Open source", year: null, role: null,
+    tags: ["Full-Stack", "LLM / AI", "Recommendation"],
+    stat: ["LLM", "scored, explainable compatibility"],
+    lede: "Matchmaking that pairs people on substance: open-ended answers, read by an LLM, scored with reasons.",
+    stats: [
+      ["Free text", "Open-ended questions instead of snap judgments"],
+      ["LLM", "Agent computes nuanced, explainable scores"],
+      ["C++", "Drogon backend with JWT auth"],
+      ["Swipe", "React + Framer Motion card feed"],
+    ],
+    prose: [
+      "A matchmaking platform that pairs people on substance instead of snap judgments. Users answer a set of open-ended questions about how they actually live and love, and an LLM agent reads the free-text responses to compute nuanced, explainable compatibility scores — the depth of a long conversation compressed into a ranked feed of people worth meeting.",
+      "The backend is a high-performance C++ service on the Drogon framework, with JWT auth and a migration-managed relational schema; a Python FastAPI agent handles the LLM compatibility scoring; and a React + Vite + Tailwind frontend, animated with Framer Motion, delivers the swipe-card experience end to end.",
+    ],
+    flow: [
+      ["Answer", "Open-ended questions about how you live and love."],
+      ["Read", "A FastAPI LLM agent reads the free text."],
+      ["Score", "Nuanced, explainable compatibility."],
+      ["Serve", "C++ on Drogon, JWT auth, PostgreSQL."],
+      ["Swipe", "A ranked card feed in React + Framer Motion."],
+    ],
+    concepts: ["Full-Stack", "Databases", "LLM / AI", "Auth & Security", "Web", "Recommendation"],
+    stack: ["C++", "Drogon", "Python", "FastAPI", "React", "PostgreSQL"],
+    primary: ["View source", "https://github.com/yaf-coder/concordia"],
+  },
+];
+
+const accentOf = (p) => `hsl(${(346 + p.hue + 360) % 360} 85% 66%)`;
+const pad2 = (n) => String(n + 1).padStart(2, "0");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------------------------------------------------------------- sphere images
+// The tile sphere: half-disc flat edge on the left, as on the home page.
+const tileOrb = (hue) => SphereArt.orbImage(hue, 112, 224, () => [1, 112, 110]);
+
+// ---------------------------------------------------------------- tiles
+const tileHTML = (p, i) => `
+  <button class="tile" data-i="${i}" style="--accent:${accentOf(p)}" aria-label="Open ${esc(p.name)}">
+    <span class="idx">${pad2(i)}</span>
+    <span><span class="name">${esc(p.name)}</span><span class="tagline">${esc(p.tagline)}</span></span>
+    <span class="chips">${p.tags.map((t, k) => `<span class="chip${k === 0 ? " fill" : ""}">${esc(t)}</span>`).join("")}</span>
+    <span class="stat"><b>${esc(p.stat[0])}</b><small>${esc(p.stat[1])}</small></span>
+    <span class="art">
+      <span class="orb" style="background-image:url(${tileOrb(p.hue)})"></span>
+      <span class="flutes" aria-hidden="true"><i style="width:12px"></i><i style="width:9px"></i><i style="width:14px"></i><i style="width:7px"></i><i style="width:10px"></i></span>
+      <span class="open" aria-hidden="true">↓</span>
+    </span>
+  </button>`;
+
+const list = document.getElementById("list");
+list.innerHTML = PROJECTS.map(tileHTML).join("");
+document.getElementById("introOrb").style.backgroundImage =
+  `url(${SphereArt.orbImage(0, 300, 600, () => [2, 300, 292])})`;
+
+// ---------------------------------------------------------------- case study
+const detail = document.getElementById("detail");
+const $ = (id) => document.getElementById(id);
+const dArt = SphereArt.create($("dArt"), { hue: 0 });
+let current = 0, openFrom = null, animating = false;
+
+function fill(i) {
+  const p = PROJECTS[i];
+  detail.style.setProperty("--accent", accentOf(p));
+  $("barName").textContent = p.name;
+  $("count").textContent = `${pad2(i)} / ${pad2(PROJECTS.length - 1)}`;
+  $("dEyebrow").textContent = `${pad2(i)} — ${p.rank}`;
+  $("dName").innerHTML = `<span class="light">${esc(p.name)}</span><span class="bold">${esc(p.tagline)}</span>`;
+  $("dLede").textContent = p.lede;
+  $("dActions").innerHTML =
+    `<a class="cta" href="${esc(p.primary[1])}" ${p.primary[1].startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(p.primary[0])} ${p.primary[1].startsWith("http") ? "↗" : "→"}</a>` +
+    `<a class="cta ghost" href="#how" data-jump="how">How it works ↓</a>`;
+  const meta = [
+    ["Status", p.status],
+    ["Year", p.year, "Year"],
+    ["Role", p.role, "Role"],
+    [p.stack ? "Core stack" : "Focus", (p.stack || p.concepts).slice(0, 3).join(" · ")],
+  ];
+  $("dMeta").innerHTML = meta.map(([l, v, ph]) =>
+    `<div><div class="label">${l}</div><div class="val">${v ? esc(v) : `<span class="tbd" title="placeholder">add ${ph.toLowerCase()}</span>`}</div></div>`).join("");
+  $("dStats").innerHTML = p.stats.map(([b, s]) => `<div class="stat-card"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("dProse").innerHTML = p.prose.map((t) => `<p>${esc(t)}</p>`).join("");
+  $("dFlow").innerHTML = p.flow.map(([h, t]) => `<div class="node"><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join("");
+  $("dChips").innerHTML =
+    `<div><div class="label">Concepts</div><div class="chips">${p.concepts.map((c) => `<span class="chip fill">${esc(c)}</span>`).join("")}</div></div>` +
+    (p.stack ? `<div><div class="label">Stack</div><div class="chips">${p.stack.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div></div>` : "");
+  const n = (i + 1) % PROJECTS.length;
+  $("dNext").innerHTML = tileHTML(PROJECTS[n], n);
+}
+
+// smoothly turn the big sphere's hue from one project to the next
+let hueNow = 0, hueAnim = 0;
+function tweenHue(to, ms = 650) {
+  cancelAnimationFrame(hueAnim);
+  const from = hueNow, t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    hueNow = from + (to - from) * e;
+    dArt.setHue(hueNow);
+    if (k < 1) hueAnim = requestAnimationFrame(step);
+  };
+  hueAnim = requestAnimationFrame(step);
+}
+
+const insetOf = (r) => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 20px)`;
+const FULL = "inset(0px 0px 0px 0px round 0px)";
+
+function open(i, tile, instant = false) {
+  if (animating) return;
+  current = i;
+  fill(i);
+  hueNow = PROJECTS[i].hue; dArt.setHue(hueNow);
+  detail.scrollTop = 0;
+  detail.classList.add("open");
+  document.body.classList.add("locked");
+  openFrom = tile;
+  history.replaceState(null, "", "#" + PROJECTS[i].id);
+  if (instant || !tile) { detail.classList.add("shown"); return; }
+  animating = true;
+  tile.style.visibility = "hidden";
+  const a = detail.animate([{ clipPath: insetOf(tile.getBoundingClientRect()) }, { clipPath: FULL }],
+                           { duration: 720, easing: "cubic-bezier(.2,.8,.2,1)" });
+  setTimeout(() => detail.classList.add("shown"), 260);
+  a.onfinish = () => { animating = false; };
+}
+
+function close() {
+  if (animating || !detail.classList.contains("open")) return;
+  // fold back into the tile of the project being viewed
+  const tile = list.querySelector(`.tile[data-i="${current}"]`);
+  tile.scrollIntoView({ block: "nearest" });
+  const go = () => {
+    animating = true;
+    detail.classList.remove("shown");
+    const a = detail.animate([{ clipPath: FULL }, { clipPath: insetOf(tile.getBoundingClientRect()) }],
+                             { duration: 560, easing: "cubic-bezier(.5,0,.2,1)" });
+    a.onfinish = () => {
+      detail.classList.remove("open", "scrolled");
+      document.body.classList.remove("locked");
+      list.querySelectorAll(".tile").forEach((t) => (t.style.visibility = ""));
+      history.replaceState(null, "", location.pathname);
+      animating = false;
+    };
+  };
+  if (detail.scrollTop > 0) { detail.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(go, 380); }
+  else go();
+}
+
+function go(delta) {
+  const i = (current + delta + PROJECTS.length) % PROJECTS.length;
+  detail.classList.remove("shown");
+  detail.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => {
+    current = i;
+    fill(i);
+    tweenHue(PROJECTS[i].hue);
+    list.querySelectorAll(".tile").forEach((t) => (t.style.visibility = t.dataset.i == i ? "hidden" : ""));
+    history.replaceState(null, "", "#" + PROJECTS[i].id);
+    requestAnimationFrame(() => detail.classList.add("shown"));
+  }, 260);
+}
+
+list.addEventListener("click", (e) => {
+  const t = e.target.closest(".tile");
+  if (t) open(+t.dataset.i, t);
+});
+$("dNext").addEventListener("click", () => go(1));
+$("close").addEventListener("click", close);
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+detail.addEventListener("click", (e) => {
+  const j = e.target.closest("[data-jump]");
+  if (j) { e.preventDefault(); $(j.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
+detail.addEventListener("scroll", () => detail.classList.toggle("scrolled", detail.scrollTop > innerHeight * 0.6));
+addEventListener("keydown", (e) => {
+  if (!detail.classList.contains("open")) return;
+  if (e.key === "Escape") close();
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === "ArrowLeft") go(-1);
+});
+
+// deep link: projects.html#swordfish opens straight into that case study
+const deep = PROJECTS.findIndex((p) => "#" + p.id === location.hash);
+if (deep >= 0) open(deep, null, true);
+</script>
+</body>
+</html>
