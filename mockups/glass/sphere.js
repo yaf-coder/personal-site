@@ -211,15 +211,30 @@ void main() {
 
 // Glass flutes, in sphere radii relative to the half-disc's flat edge (= its centre),
 // so glass and sphere keep exactly the same relationship at every size.
-// [left edge, width, column of the ball it shows, vertical stretch, vertical offset] — fitted to the reference
-const FLUTES = [
-  [-0.81, 0.18, 0.48, 1.7, -0.20],
-  [-0.63, 0.17, 0.40, 1.7, -0.10],
-  [-0.46, 0.17, 0.32, 1.7, -0.10],
-  [-0.29, 0.12, 0.28, 1.7,  0.00],
-  [-0.17, 0.10, 0.30, 1.7,  0.00],
-  [-0.07, 0.07, 0.05, 1.3,  0.00],   // narrowest, against the sphere
+// Widths follow the golden ratio φ, in units u, left to right:
+//   φ², φ², φ², φ^1.5, φ, 1
+// so each of the three wide panels is as wide as the two narrowest together
+// (φ² = φ + 1), and the fourth sits halfway, geometrically, between φ and φ².
+// u is set so the six panels fill the same 0.81 R as before, ending on the flat edge.
+// Per panel: [weight, column of the ball it shows, vertical stretch, vertical offset]
+const PHI = (1 + Math.sqrt(5)) / 2;
+const GLASS = [
+  [PHI ** 2,   0.48, 1.7, -0.20],
+  [PHI ** 2,   0.40, 1.7, -0.10],
+  [PHI ** 2,   0.32, 1.7, -0.10],
+  [PHI ** 1.5, 0.28, 1.7,  0.00],
+  [PHI,        0.30, 1.7,  0.00],
+  [1,          0.05, 1.3,  0.00],   // narrowest, against the sphere
 ];
+const GLASS_SPAN = 0.81;
+const GLASS_UNIT = GLASS_SPAN / GLASS.reduce((t, g) => t + g[0], 0);
+// [left edge, width, column of the ball it shows, vertical stretch, vertical offset]
+const FLUTES = [];
+for (let i = 0, x = -GLASS_SPAN; i < GLASS.length; i++) {
+  const [k, col, stretch, off] = GLASS[i], w = k * GLASS_UNIT;
+  FLUTES.push([x, w, col, stretch, off]);
+  x += w;
+}
 
 // Home layout, from the reference frame: R = 0.336 × height, right of the disc 0.27 R in from the edge.
 const heroLayout = (W, H) => {
