@@ -216,9 +216,9 @@ const FLUTES = [
   [-0.81, 0.18, 0.48, 1.7, -0.20],
   [-0.63, 0.17, 0.40, 1.7, -0.10],
   [-0.46, 0.17, 0.32, 1.7, -0.10],
-  [-0.29, 0.16, 0.28, 1.7,  0.00],
-  [-0.13, 0.08, 0.30, 1.7,  0.00],
-  [-0.05, 0.05, 0.05, 1.3,  0.00],   // narrowest, against the sphere
+  [-0.29, 0.14, 0.28, 1.7,  0.00],
+  [-0.15, 0.08, 0.30, 1.7,  0.00],
+  [-0.07, 0.07, 0.05, 1.3,  0.00],   // narrowest, against the sphere
 ];
 
 // Home layout, from the reference frame: R = 0.336 × height, right of the disc 0.27 R in from the edge.
