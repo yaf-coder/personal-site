@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mockup — glass sphere</title>
+<title>Yafee Khan (mockup)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;1,600;1,700&display=swap" rel="stylesheet" />
@@ -81,10 +81,9 @@
     font-size: clamp(56px, 7.4vw, 124px);
     line-height: 0.98;
     letter-spacing: -0.035em;
+    font-weight: 600;
     color: #070f2a;
   }
-  h1 .light { display: block; font-weight: 300; }
-  h1 .bold  { display: block; font-weight: 700; font-style: italic; letter-spacing: -0.03em; }
   .sub {
     margin-top: 3.4vh;
     max-width: 36vw;
@@ -106,23 +105,6 @@
   }
   .cta:hover { transform: translateY(-2px); }
 
-  .stack {
-    position: absolute; z-index: 5;
-    left: 6.6vw; bottom: 7vh;
-    color: #fff;
-  }
-  .stack .label {
-    font-size: 15px; font-weight: 500;
-    opacity: 0.85;
-  }
-  .stack ul {
-    margin-top: 2.4vh;
-    display: flex; gap: 3.2vw; align-items: baseline;
-    list-style: none;
-    font-size: clamp(20px, 1.9vw, 30px);
-    font-weight: 600; letter-spacing: -0.01em;
-  }
-  .stack li { opacity: 0.95; }
 </style>
 </head>
 <body>
@@ -132,27 +114,17 @@
 
     <nav class="nav">
       <a class="mark" href="#">Yafee Khan</a>
-      <a href="#">About</a>
+      <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
-      <a href="#">Directory</a>
       <a href="#">Resume</a>
     </nav>
 
     <section class="copy">
-      <h1><span class="light">Curiosity turned</span><span class="bold">Obsession</span></h1>
-      <p class="sub">I'm Yafee, a CS + Physics student at Yale. I build fast, memory-safe systems in Rust, C/C++, and Python, at the edge of low-level performance and applied AI. I'm at Raiven and I have a couple other projects I'm working on.</p>
+      <h1>Hi, I'm Yafee!</h1>
+      <p class="sub">I'm a CS + Physics student at Yale. I build fast, memory-safe systems in Rust, C/C++, and Python, at the edge of low-level performance and applied AI. I'm at Raiven and I have a couple other projects I'm working on.</p>
       <a class="cta" href="projects.html">See projects</a>
     </section>
 
-    <div class="stack">
-      <div class="label">Core stack</div>
-      <ul>
-        <li>Rust</li>
-        <li>C / C++</li>
-        <li>Python</li>
-        <li>TypeScript</li>
-      </ul>
-    </div>
   </main>
 
 <script src="sphere.js"></script>
