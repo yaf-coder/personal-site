@@ -91,23 +91,6 @@
     font-size: clamp(15px, 1.22vw, 19px); line-height: 1.5; font-weight: 500;
     color: var(--ink-2);
   }
-  /* the home sphere, small, at the top right behind its glass */
-  .intro-art {
-    position: absolute; z-index: -1;
-    right: 9vw; top: -9vh;
-    height: 50vh; display: flex;
-  }
-  .intro-orb { height: 100%; aspect-ratio: 1 / 2; background-size: 100% 100%; }
-  .flutes { position: absolute; display: flex; pointer-events: none; }
-  .flutes i {
-    display: block; height: 100%;
-    backdrop-filter: blur(10px) saturate(1.3);
-    -webkit-backdrop-filter: blur(10px) saturate(1.3);
-    background: linear-gradient(90deg, rgba(10, 25, 80, 0.10), rgba(255,255,255,0.0) 35%, rgba(255,255,255,0.22));
-    border-left: 1px solid rgba(255, 255, 255, 0.55);
-  }
-  .intro-art .flutes { position: relative; height: 100%; }
-
   /* ---------- Project tiles ---------- */
   .list {
     padding: 0 var(--pad) 14vh;
@@ -117,7 +100,7 @@
     --accent: hsl(346 85% 66%);
     position: relative; overflow: hidden;
     display: grid;
-    grid-template-columns: 68px minmax(240px, 1.35fr) minmax(220px, 1.25fr) minmax(150px, 0.8fr) 260px;
+    grid-template-columns: 68px minmax(240px, 1.4fr) minmax(220px, 1.3fr) minmax(170px, 0.9fr) 92px;
     align-items: center;
     height: 128px;
     padding-left: 30px;
@@ -173,27 +156,16 @@
     font-size: 13px; font-weight: 500; color: var(--ink-soft); line-height: 1.3;
     max-width: 180px;
   }
-  /* the project's sphere, sitting in the right end of the tile behind its own glass */
-  .tile .art { position: relative; height: 100%; }
-  .tile .orb {
-    position: absolute; top: 50%; left: 44px;
-    width: 112px; height: 224px;
-    transform: translateY(-50%);
-    background-size: 100% 100%;
-    transition: transform .5s var(--ease);
-  }
-  .tile:hover .orb { transform: translateY(-50%) translateX(-6px) scale(1.04); }
-  .tile .flutes { left: 0; top: 0; height: 100%; }
   .tile .open {
-    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
-    width: 40px; height: 40px; border-radius: 50%;
+    justify-self: end; margin-right: 24px;
+    width: 44px; height: 44px; border-radius: 50%;
     display: grid; place-items: center;
     background: rgba(255, 255, 255, 0.78);
     box-shadow: 0 6px 18px rgba(25, 45, 110, 0.18);
     font-size: 18px;
     transition: transform .35s var(--ease), background .35s var(--ease);
   }
-  .tile:hover .open { transform: translateY(-50%) rotate(-90deg); background: #fff; }
+  .tile:hover .open { transform: rotate(-90deg); background: #fff; }
 
   /* ---------- Expanded case study ---------- */
   .detail {
@@ -203,8 +175,15 @@
     visibility: hidden;
   }
   .detail.open { visibility: visible; }
-  .d-hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; }
-  .d-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .d-hero {
+    position: relative;
+    padding: calc(84px + 8vh) var(--pad) 8vh;
+    background:
+      radial-gradient(60% 55% at 12% 10%, rgba(255,255,255,0.95), transparent 70%),
+      radial-gradient(45% 50% at 95% 20%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      linear-gradient(180deg, #ecf5fe, #e1eefc);
+  }
+  .d-hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5vw; align-items: center; }
   .d-bar {
     position: sticky; top: 0; z-index: 10;
     height: 0;  /* overlays the hero; becomes glass once scrolled */
@@ -237,10 +216,7 @@
   .d-bar .bar-name { font-weight: 700; font-style: italic; opacity: 0; transition: opacity .3s ease; }
   .detail.scrolled .bar-name { opacity: 1; }
 
-  .d-copy {
-    position: absolute; z-index: 2;
-    left: var(--pad); top: 19vh; width: 46vw;
-  }
+  .d-copy { min-width: 0; }
   .d-copy .eyebrow { color: rgba(11, 22, 51, 0.6); }
   .d-copy h2 {
     margin-top: 2vh;
@@ -249,7 +225,7 @@
   }
   .d-copy h2 .bold { font-size: 0.4em; letter-spacing: -0.02em; margin-top: 0.25em; }
   .d-copy .lede {
-    margin-top: 3.2vh; max-width: 34vw;
+    margin-top: 3.2vh; max-width: 44ch;
     font-size: clamp(15px, 1.22vw, 19px); line-height: 1.5; font-weight: 500; color: var(--ink-2);
   }
   .actions { margin-top: 4vh; display: flex; gap: 12px; flex-wrap: wrap; }
@@ -269,16 +245,15 @@
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
   .d-meta {
-    position: absolute; z-index: 2;
-    left: var(--pad); bottom: 7vh;
-    display: flex; gap: 4.2vw;
-    max-width: 48vw;   /* stays clear of the glass */
-    color: #fff;
+    margin-top: 9vh; padding-top: 3.4vh;
+    border-top: 1px solid rgba(11, 22, 51, 0.12);
+    display: flex; gap: 5vw;
+    color: var(--ink);
   }
   .d-meta > div { flex: none; white-space: nowrap; }
   .d-meta > div:last-child { flex: 1 1 auto; min-width: 0; white-space: normal; }
   .d-meta .label {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.8;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-soft);
   }
   .d-meta .val { margin-top: 1.2vh; font-size: clamp(17px, 1.45vw, 23px); font-weight: 600; letter-spacing: -0.01em; }
   .tbd { opacity: 0.55; border-bottom: 1px dashed currentColor; }
@@ -293,6 +268,7 @@
   .d-body {
     position: relative;
     padding: 12vh var(--pad) 10vh;
+    border-top: 1px solid rgba(255, 255, 255, 0.7);
     background:
       radial-gradient(50% 40% at 85% 0%, rgba(255,255,255,0.85), transparent 70%),
       linear-gradient(180deg, #e7f1fd, #d7e7fa 70%, #cfe1f8);
@@ -305,7 +281,7 @@
   }
   .section > header h3 .light, .section > header h3 .bold { display: block; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14vh; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .stat-card {
     padding: 28px 26px 26px;
     border-radius: 20px;
@@ -371,7 +347,7 @@
   .next .eyebrow { margin-bottom: 14px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .tile, .tile .orb, .tile .open, .reveal { transition: none !important; }
+    .tile, .tile .open, .reveal { transition: none !important; }
   }
 </style>
 </head>
@@ -388,10 +364,6 @@
   </nav>
 
   <section class="intro">
-    <div class="intro-art" aria-hidden="true">
-      <div class="flutes"><i style="width:3.2vh"></i><i style="width:2.2vh"></i><i style="width:3vh"></i><i style="width:1.4vh"></i></div>
-      <div class="intro-orb" id="introOrb"></div>
-    </div>
     <div class="eyebrow">Selected work · 05</div>
     <h1><span class="light">Selected</span><span class="bold">Work</span></h1>
     <p class="sub">Five projects, flagship first. Open one for the whole story: what it does, how it works, and what it runs on.</p>
@@ -414,19 +386,19 @@
     </div>
 
     <section class="d-hero">
-      <canvas id="dArt" aria-hidden="true"></canvas>
+      <div class="d-hero-grid">
       <div class="d-copy">
         <div class="eyebrow reveal" id="dEyebrow"></div>
         <h2 class="reveal" id="dName"></h2>
         <p class="lede reveal" id="dLede"></p>
         <div class="actions reveal" id="dActions"></div>
       </div>
+      <div class="stats reveal" id="dStats"></div>
+      </div>
       <div class="d-meta reveal" id="dMeta"></div>
     </section>
 
     <section class="d-body">
-      <div class="stats" id="dStats"></div>
-
       <div class="section" id="overview">
         <header><div class="num">01</div><h3><span class="light">The</span><span class="bold">Overview</span></h3></header>
         <div class="prose" id="dProse"></div>
@@ -458,7 +430,6 @@
     </section>
   </div>
 
-<script src="sphere.js"></script>
 <script>
 // ---------------------------------------------------------------- content
 // Copy is drawn from the current site's project data. Anything marked tbd is a placeholder.
@@ -603,10 +574,6 @@ const accentOf = (p) => `hsl(${(346 + p.hue + 360) % 360} 85% 66%)`;
 const pad2 = (n) => String(n + 1).padStart(2, "0");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// ---------------------------------------------------------------- sphere images
-// The tile sphere: half-disc flat edge on the left, as on the home page.
-const tileOrb = (hue) => SphereArt.orbImage(hue, 112, 224, () => [1, 112, 110]);
-
 // ---------------------------------------------------------------- tiles
 const tileHTML = (p, i) => `
   <button class="tile" data-i="${i}" style="--accent:${accentOf(p)}" aria-label="Open ${esc(p.name)}">
@@ -614,22 +581,15 @@ const tileHTML = (p, i) => `
     <span><span class="name">${esc(p.name)}</span><span class="tagline">${esc(p.tagline)}</span></span>
     <span class="chips">${p.tags.map((t, k) => `<span class="chip${k === 0 ? " fill" : ""}">${esc(t)}</span>`).join("")}</span>
     <span class="stat"><b>${esc(p.stat[0])}</b><small>${esc(p.stat[1])}</small></span>
-    <span class="art">
-      <span class="orb" style="background-image:url(${tileOrb(p.hue)})"></span>
-      <span class="flutes" aria-hidden="true"><i style="width:12px"></i><i style="width:9px"></i><i style="width:14px"></i><i style="width:7px"></i><i style="width:10px"></i></span>
-      <span class="open" aria-hidden="true">↓</span>
-    </span>
+    <span class="open" aria-hidden="true">↓</span>
   </button>`;
 
 const list = document.getElementById("list");
 list.innerHTML = PROJECTS.map(tileHTML).join("");
-document.getElementById("introOrb").style.backgroundImage =
-  `url(${SphereArt.orbImage(0, 300, 600, () => [2, 300, 292])})`;
 
 // ---------------------------------------------------------------- case study
 const detail = document.getElementById("detail");
 const $ = (id) => document.getElementById(id);
-const dArt = SphereArt.create($("dArt"), { hue: 0 });
 let current = 0, openFrom = null, animating = false;
 
 function fill(i) {
@@ -661,20 +621,6 @@ function fill(i) {
   $("dNext").innerHTML = tileHTML(PROJECTS[n], n);
 }
 
-// smoothly turn the big sphere's hue from one project to the next
-let hueNow = 0, hueAnim = 0;
-function tweenHue(to, ms = 650) {
-  cancelAnimationFrame(hueAnim);
-  const from = hueNow, t0 = performance.now();
-  const step = (now) => {
-    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-    hueNow = from + (to - from) * e;
-    dArt.setHue(hueNow);
-    if (k < 1) hueAnim = requestAnimationFrame(step);
-  };
-  hueAnim = requestAnimationFrame(step);
-}
-
 const insetOf = (r) => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 20px)`;
 const FULL = "inset(0px 0px 0px 0px round 0px)";
 
@@ -682,7 +628,6 @@ function open(i, tile, instant = false) {
   if (animating) return;
   current = i;
   fill(i);
-  hueNow = PROJECTS[i].hue; dArt.setHue(hueNow);
   detail.scrollTop = 0;
   detail.classList.add("open");
   document.body.classList.add("locked");
@@ -726,7 +671,6 @@ function go(delta) {
   setTimeout(() => {
     current = i;
     fill(i);
-    tweenHue(PROJECTS[i].hue);
     list.querySelectorAll(".tile").forEach((t) => (t.style.visibility = t.dataset.i == i ? "hidden" : ""));
     history.replaceState(null, "", "#" + PROJECTS[i].id);
     requestAnimationFrame(() => detail.classList.add("shown"));
@@ -745,7 +689,7 @@ detail.addEventListener("click", (e) => {
   const j = e.target.closest("[data-jump]");
   if (j) { e.preventDefault(); $(j.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" }); }
 });
-detail.addEventListener("scroll", () => detail.classList.toggle("scrolled", detail.scrollTop > innerHeight * 0.6));
+detail.addEventListener("scroll", () => detail.classList.toggle("scrolled", detail.scrollTop > 40));
 addEventListener("keydown", (e) => {
   if (!detail.classList.contains("open")) return;
   if (e.key === "Escape") close();
