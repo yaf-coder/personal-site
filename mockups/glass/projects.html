@@ -268,10 +268,9 @@
   .d-body {
     position: relative;
     padding: 12vh var(--pad) 10vh;
-    border-top: 1px solid rgba(255, 255, 255, 0.7);
     background:
       radial-gradient(50% 40% at 85% 0%, rgba(255,255,255,0.85), transparent 70%),
-      linear-gradient(180deg, #e7f1fd, #d7e7fa 70%, #cfe1f8);
+      linear-gradient(180deg, #dceafc, #d7e7fa 70%, #cfe1f8);
   }
   .section { display: grid; grid-template-columns: 22vw 1fr; gap: 3vw; margin-bottom: 14vh; }
   .section > header .num { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--ink-soft); }
@@ -349,10 +348,152 @@
   @media (prefers-reduced-motion: reduce) {
     .tile, .tile .open, .reveal { transition: none !important; }
   }
+
+  /* ================= Colour pass ================= */
+  /* Drifting light: the home page's coral, indigo, lavender and sky, blurred into a mesh */
+  .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .blobs i { position: absolute; display: block; border-radius: 50%; filter: blur(90px); opacity: 0.55; }
+  .blobs .b1 { width: 46vw; height: 46vw; right: -12vw; top: -14vw; background: #f78ea2; animation: drift1 26s ease-in-out infinite alternate; }
+  .blobs .b2 { width: 40vw; height: 40vw; right: 8vw; top: 38vh; background: #a99bf0; animation: drift2 32s ease-in-out infinite alternate; }
+  .blobs .b3 { width: 50vw; height: 50vw; left: -18vw; top: 46vh; background: #6d7fd0; opacity: 0.45; animation: drift3 30s ease-in-out infinite alternate; }
+  .blobs .b4 { width: 30vw; height: 30vw; left: 30vw; top: -12vw; background: #9fd3f5; opacity: 0.5; animation: drift2 36s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { to { transform: translate(-8vw, 10vh) scale(1.1); } }
+  @keyframes drift2 { to { transform: translate(6vw, -8vh) scale(0.92); } }
+  @keyframes drift3 { to { transform: translate(10vw, -6vh) scale(1.08); } }
+
+  /* Gradient type: indigo → violet → coral, as on the home sphere */
+  .intro h1 .bold, .band-link .bold-i {
+    background: linear-gradient(95deg, #2f4ea6 0%, #7a5bd0 45%, #f4667f 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.08em; display: inline-block; width: fit-content;
+  }
+
+  /* Tiles: glass tinted with the project's own colours, a gradient spine, gradient numbers */
+  .tile {
+    background:
+      radial-gradient(55% 160% at 100% 50%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 72%),
+      radial-gradient(40% 140% at 78% 110%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 70%),
+      radial-gradient(35% 120% at 70% -20%, color-mix(in srgb, var(--accent-3) 30%, transparent), transparent 70%),
+      linear-gradient(90deg, rgba(255,255,255,0.66), rgba(255,255,255,0.40));
+  }
+  .tile:hover, .tile:focus-visible {
+    background:
+      radial-gradient(65% 170% at 100% 50%, color-mix(in srgb, var(--accent) 46%, transparent), transparent 72%),
+      radial-gradient(45% 150% at 78% 110%, color-mix(in srgb, var(--accent-2) 34%, transparent), transparent 70%),
+      radial-gradient(40% 130% at 70% -20%, color-mix(in srgb, var(--accent-3) 38%, transparent), transparent 70%),
+      linear-gradient(90deg, rgba(255,255,255,0.78), rgba(255,255,255,0.5));
+  }
+  .tile::before {
+    content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0;
+    background: linear-gradient(180deg, var(--accent-3), var(--accent), var(--accent-2));
+  }
+  .tile .idx, .tile .stat b, .stat-card b, .d-copy h2 .bold, .section > header h3 .bold {
+    background: linear-gradient(95deg, var(--accent-2, #2f4ea6), var(--accent, #f4667f));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.06em;
+  }
+  .tile .open { background: rgba(255,255,255,0.85); }
+  .tile:hover .open {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+  }
+  .chip.fill {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 24%, white), color-mix(in srgb, var(--accent-3) 28%, white));
+    color: color-mix(in srgb, var(--accent-2) 60%, #0b1633);
+  }
+
+  /* Deep-blue band: the bottom of the home page, used to close each page */
+  .band {
+    position: relative;
+    margin-top: 4vh;
+    padding: 12vh var(--pad) 6vh;
+    color: #fff;
+    background:
+      radial-gradient(50% 70% at 85% 0%, rgba(244, 102, 127, 0.35), transparent 70%),
+      radial-gradient(45% 60% at 10% 100%, rgba(122, 91, 208, 0.45), transparent 70%),
+      linear-gradient(180deg, rgba(166, 198, 238, 0) 0%, #3f6dbd 28%, #1b3684 70%, #0c1f56 100%);
+  }
+  .band .eyebrow { color: rgba(255,255,255,0.75); }
+  .band-link {
+    display: inline-block; margin-top: 2.4vh;
+    font-size: clamp(40px, 5vw, 84px); font-weight: 300; letter-spacing: -0.035em; line-height: 1;
+    text-decoration: none; color: #fff;
+  }
+  .band-link .bold-i {
+    font-weight: 700; font-style: italic;
+    background: linear-gradient(95deg, #c9d4ff, #f7a3b4);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .band-foot {
+    margin-top: 12vh; padding-top: 2.4vh;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7);
+  }
+
+  /* Case study: a mesh of the project's colours behind the header */
+  .detail { background: #dfecfc; }
+  .d-hero {
+    background:
+      radial-gradient(48% 60% at 92% 8%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%),
+      radial-gradient(40% 50% at 70% 70%, color-mix(in srgb, var(--accent-3) 50%, transparent), transparent 70%),
+      radial-gradient(45% 55% at 0% 55%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 72%),
+      radial-gradient(55% 55% at 12% 8%, rgba(255,255,255,0.95), transparent 70%),
+      linear-gradient(180deg, #edf5fe, #dceafc);
+  }
+  .d-meta { border-top-color: color-mix(in srgb, var(--accent-2) 25%, transparent); }
+  .stat-card {
+    background:
+      radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--accent-3) 22%, transparent), transparent 70%),
+      rgba(255, 255, 255, 0.55);
+  }
+  .stat-card b::after { background: linear-gradient(90deg, var(--accent-2), var(--accent)); width: 40px; }
+  .d-body {
+    background:
+      radial-gradient(40% 30% at 100% 18%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      radial-gradient(45% 30% at 0% 55%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+      radial-gradient(40% 25% at 95% 85%, color-mix(in srgb, var(--accent-3) 30%, transparent), transparent 70%),
+      linear-gradient(180deg, #dceafc, #d7e7fa 70%, #cfe1f8);
+  }
+  .node { overflow: hidden; }
+  .node > :first-child { margin-top: 10px; }
+  .node::before {
+    display: inline-grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; letter-spacing: 0.04em;
+  }
+  .node { border-top: 0; box-shadow: inset 0 3px 0 0 color-mix(in srgb, var(--accent) 70%, var(--accent-2)); }
+  .node:not(:last-child)::after { color: var(--accent); }
+  .chip-groups .chip:not(.fill) { background: rgba(255,255,255,0.6); }
+  .frame {
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.0) 0 14px, rgba(255,255,255,0.22) 14px 15px),
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%),
+      radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 70%),
+      linear-gradient(160deg, color-mix(in srgb, var(--accent-3) 50%, #e6eefc), #c9dcf6);
+    color: rgba(255,255,255,0.92);
+    text-shadow: 0 1px 8px rgba(10, 20, 60, 0.25);
+  }
+  .detail .next.band { margin: 0 calc(-1 * var(--pad)) -10vh; padding-bottom: 12vh; }
+  .detail .next.band .eyebrow { margin-bottom: 18px; }
+
+  .band .tile {
+    background:
+      radial-gradient(55% 160% at 100% 50%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 72%),
+      radial-gradient(35% 120% at 70% -20%, color-mix(in srgb, var(--accent-3) 34%, transparent), transparent 70%),
+      linear-gradient(90deg, rgba(255,255,255,0.94), rgba(255,255,255,0.8));
+    box-shadow: 0 24px 60px rgba(5, 12, 45, 0.35);
+    color: var(--ink);
+  }
+  .band .tile .open { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+  .frame { color: #fff; text-shadow: 0 1px 12px rgba(10, 20, 60, 0.45); }
+  @media (prefers-reduced-motion: reduce) { .blobs i { animation: none; } }
 </style>
 </head>
 <body>
   <div class="sky"></div>
+  <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
   <div class="grain"></div>
 
   <nav class="nav">
@@ -370,6 +511,12 @@
   </section>
 
   <section class="list" id="list"></section>
+
+  <footer class="band">
+    <div class="eyebrow">Want the full technical picture?</div>
+    <a class="band-link" href="#">Technical <span class="bold-i">directory</span> →</a>
+    <div class="band-foot"><span>© Yafee Khan</span><span>CS + Physics · Yale</span></div>
+  </footer>
 
   <!-- Full-screen case study (one instance, filled per project) -->
   <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dName">
@@ -423,7 +570,7 @@
         </div>
       </div>
 
-      <div class="next">
+      <div class="next band">
         <div class="eyebrow">Next project</div>
         <div id="dNext"></div>
       </div>
@@ -570,13 +717,17 @@ const PROJECTS = [
   },
 ];
 
-const accentOf = (p) => `hsl(${(346 + p.hue + 360) % 360} 85% 66%)`;
+// Each project's palette: the home page's coral, indigo and lavender, turned by the project's hue.
+const H = (x) => ((x % 360) + 360) % 360;
+const accentOf = (p) => `hsl(${H(346 + p.hue)} 85% 66%)`;
+const paletteVars = (p) =>
+  `--accent:${accentOf(p)};--accent-2:hsl(${H(225 + p.hue)} 62% 52%);--accent-3:hsl(${H(268 + p.hue)} 78% 78%)`;
 const pad2 = (n) => String(n + 1).padStart(2, "0");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------------------------------------------------------------- tiles
 const tileHTML = (p, i) => `
-  <button class="tile" data-i="${i}" style="--accent:${accentOf(p)}" aria-label="Open ${esc(p.name)}">
+  <button class="tile" data-i="${i}" style="${paletteVars(p)}" aria-label="Open ${esc(p.name)}">
     <span class="idx">${pad2(i)}</span>
     <span><span class="name">${esc(p.name)}</span><span class="tagline">${esc(p.tagline)}</span></span>
     <span class="chips">${p.tags.map((t, k) => `<span class="chip${k === 0 ? " fill" : ""}">${esc(t)}</span>`).join("")}</span>
@@ -594,7 +745,7 @@ let current = 0, openFrom = null, animating = false;
 
 function fill(i) {
   const p = PROJECTS[i];
-  detail.style.setProperty("--accent", accentOf(p));
+  for (const decl of paletteVars(p).split(";")) { const [k, v] = decl.split(":"); detail.style.setProperty(k, v); }
   $("barName").textContent = p.name;
   $("count").textContent = `${pad2(i)} / ${pad2(PROJECTS.length - 1)}`;
   $("dEyebrow").textContent = `${pad2(i)} — ${p.rank}`;
