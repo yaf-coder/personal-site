@@ -40,5 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local Claude Code tooling (preview launch config, etc.)
-.claude/
+# local Claude Code tooling (preview launch config, etc.); design skills and agents are shared
+.claude/*
+!.claude/skills/
+!.claude/agents/
+# Taste Skill is fetched by scripts/setup-taste-skill.sh, not committed (about 120 MB)
+.claude/skills/design-taste-frontend/
+.taste-skill/
