@@ -66,7 +66,6 @@
   }
   .nav .mark {
     font-weight: 600; letter-spacing: -0.01em;
-    margin-right: 2.6vw;
   }
   .nav a { color: var(--ink); text-decoration: none; position: relative; }
   .nav a:not(.mark)::after {
@@ -217,6 +216,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MINI_W = 76, EDGE = 28;            // corner button: width, gap to the edges
   let state = "waiting";                    // waiting → open → mini ⇄ open
+  const SEEN = "polaroidsSeen";             // set once the drop has played this visit (tab session)
+  const seen = (() => { try { return sessionStorage.getItem(SEEN) === "1"; } catch { return false; } })();
 
   // Place the cluster where it lands, in the sphere's own units (R), so it keeps
   // its spot relative to the glass at any window size (same layout as sphere.js).
@@ -258,13 +259,13 @@
     if (state === "mini") pol.style.transform = "var(--mini)";
   }
 
-  function setMini(on) {
+  function setMini(on, instant = false) {
     state = on ? "mini" : "open";
     pol.classList.toggle("mini", on);
     pol.tabIndex = on ? 0 : -1;
     pol.setAttribute("aria-label", on ? "Show photos of Yafee" : "Photos of Yafee");
     pol.style.transform = on ? "var(--mini)" : "";
-    if (reduce) pol.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+    if (reduce && !instant) pol.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
     min.classList.toggle("show", !on);
     min.setAttribute("aria-hidden", on ? "true" : "false");
     min.tabIndex = on ? -1 : 0;
@@ -288,7 +289,20 @@
         easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards",
       }).finished;
     });
-    Promise.all(done).then(() => setTimeout(() => { if (state === "open" && !min.classList.contains("show")) setMini(true); }, 2000));
+    Promise.all(done).then(() => {
+      try { sessionStorage.setItem(SEEN, "1"); } catch {}
+      setTimeout(() => { if (state === "open" && !min.classList.contains("show")) setMini(true); }, 2000);
+    });
+  }
+
+  // Already watched the drop this visit (say, back from My work): start tucked
+  // into the corner button, with no drop and no shrink.
+  function startMini() {
+    pol.style.transition = "none";
+    pol.classList.add("ready");
+    setMini(true, true);
+    pol.offsetWidth;                        // apply the corner position before transitions return
+    pol.style.transition = "";
   }
 
   pol.addEventListener("click", () => { if (state === "mini") setMini(false); });
@@ -296,7 +310,7 @@
   addEventListener("resize", layout);
   min.tabIndex = -1; min.setAttribute("aria-hidden", "true");
 
-  const start = () => { layout(); setTimeout(drop, 500); };
+  const start = () => { layout(); if (seen) startMini(); else setTimeout(drop, 500); };
   Promise.all([...pol.querySelectorAll("img")].map((im) => im.decode().catch(() => {}))).then(start);
 })();
 </script>
