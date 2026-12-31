@@ -6,7 +6,17 @@
 <title>Donate to the E.O. Smith Science Club</title>
 <meta name="description" content="Log your donation to the E.O. Smith Science Club and choose how it appears on the public list." />
 <meta name="theme-color" content="#75150c" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%2375150c'/><g transform='translate(15 6)' fill='none' stroke='%23fff' stroke-width='2'><path d='M0 0C5-2 11 1 13 6S11 18 2 19-12 15-11 8-3 1 0 0Z'/><path d='M0 0C3-1 6 1 7 3S6 10 1 10-6 8-6 4-2 1 0 0Z'/></g></svg>" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://yafeekhan.com/eos/" />
+<meta property="og:title" content="Donate to the E.O. Smith Science Club" />
+<meta property="og:description" content="Log your donation to the E.O. Smith Science Club and choose how it appears on the public list." />
+<meta property="og:image" content="https://yafeekhan.com/eos/share.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A cartoon sea sheep with green, pink-tipped leaves" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -62,7 +72,8 @@
   .why button:hover, .why button[aria-expanded="true"] { background: #f3f6d8; color: var(--maroon-ink); }
   .why button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   /* Opens over the amount, so nothing below it moves. */
-  .why p { position: absolute; top: calc(100% + 10px); left: 0; width: min(440px, 100%); padding: 20px 22px; border-radius: 6px; background: #fff; color: var(--ink); font-size: 18px; line-height: 1.5; box-shadow: 0 18px 50px rgba(30, 4, 2, .5); }
+  .why p + p { margin-top: 12px; }
+  #why-text { position: absolute; top: calc(100% + 10px); left: 0; width: min(440px, 100%); padding: 20px 22px; border-radius: 6px; background: #fff; color: var(--ink); font-size: 18px; line-height: 1.5; box-shadow: 0 18px 50px rgba(30, 4, 2, .5); }
 
   .amount-top { display: flex; align-items: center; gap: 22px; margin-top: clamp(28px, 6vh, 60px); font-size: 18px; font-weight: 700; }
   .typable { display: flex; align-items: center; gap: 6px; color: #f3f6d8; cursor: text; }
@@ -294,7 +305,10 @@
       <p class="secret">Don't tell Dr. Granger. It's a surprise!</p>
       <div class="why">
         <button type="button" id="why-toggle" aria-expanded="false" aria-controls="why-text">Why donate?</button>
-        <p id="why-text" hidden>The science club (and Dr. G) has made a tremendous impact on our lives and where we are. We should band together to support the same experiences for the next generation. Consider donating!</p>
+        <div id="why-text" hidden>
+          <p>The science club (and Dr. G) has made a tremendous impact on our lives and where we are. We should band together to support the same experiences for the next generation. Consider donating!</p>
+          <p>If you donate here, it'll be included in a lump sum we'll donate as a surprise during next science club.</p>
+        </div>
       </div>
       <div class="amount-top">
         <label for="amount">I'm donating</label>
