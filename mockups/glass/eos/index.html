@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Donate to the E.O. Smith Science Club</title>
+<meta name="description" content="Log your donation to the E.O. Smith Science Club and choose how it appears on the public list." />
+<meta name="theme-color" content="#75150c" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%2375150c'/><g transform='translate(15 6)' fill='none' stroke='%23fff' stroke-width='2'><path d='M0 0C5-2 11 1 13 6S11 18 2 19-12 15-11 8-3 1 0 0Z'/><path d='M0 0C3-1 6 1 7 3S6 10 1 10-6 8-6 4-2 1 0 0Z'/></g></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --maroon: #75150c;
+    --maroon-deep: #460a05;
+    --maroon-ink: #5c0f08;
+    --ink: #1f1a19;
+    --ink-soft: #5a5250;
+    --grey: #f1f0f0;
+    --line: #d8d3d2;
+    --error: #a3160a;
+    --pad: clamp(22px, 6.6vw, 128px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Lato", system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: hidden; }
+  [hidden] { display: none !important; }
+  button, input { font: inherit; color: inherit; }
+  ::selection { background: #e9b8b2; color: var(--ink); }
+
+  /* ---------- Opening: school maroon, with the slanted grey panel from the school's header ---------- */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100svh;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+    gap: 48px clamp(48px, 9vw, 150px);
+    align-items: center;
+    padding: 56px var(--pad);
+    background: var(--maroon);
+  }
+  .scene { position: absolute; z-index: -1; inset: 0 0 -1px; overflow: hidden; pointer-events: none; }
+  .slant {
+    position: absolute; inset: 0 0 0 auto;
+    width: calc(var(--pad) + 390px);
+    background: var(--grey);
+    clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .sheep { /* the face sits between the amount buttons and the details panel */
+    position: absolute;
+    right: calc(var(--pad) + 30px); top: calc(50% - 320px); width: 1000px;
+  }
+  /* quieter behind the text */
+  .sheep .leaves { -webkit-mask: linear-gradient(90deg, rgba(0, 0, 0, .45) 25%, #000 50%); mask: linear-gradient(90deg, rgba(0, 0, 0, .45) 25%, #000 50%); }
+  .sheep .edge { stroke: #b9d6c4; stroke-opacity: .55; stroke-width: 2.5; }
+
+  .pitch { color: #fff; }
+  h1 { max-width: 12em; font-size: clamp(34px, 3.7vw, 58px); font-weight: 900; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+  .secret { margin-top: 18px; font-size: 20px; font-weight: 700; line-height: 1.4; color: #f8e4e1; }
+  .amount-top { display: flex; align-items: center; gap: 22px; margin-top: clamp(28px, 6vh, 60px); font-size: 18px; font-weight: 700; }
+  .typable { display: flex; align-items: center; gap: 6px; color: #f3f6d8; cursor: text; }
+  .typable svg { width: 48px; height: 44px; margin-bottom: -26px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .typable span { font: 400 25px/1 "Gochi Hand", "Lato", cursive; white-space: nowrap; transform: rotate(-4deg); }
+  .amount {
+    display: flex; align-items: center; width: fit-content; max-width: 100%;
+    margin-top: 2px;
+    font-size: min(clamp(84px, 10.5vw, 160px), calc(var(--fit, 160) * 1px));
+    font-weight: 900; line-height: 1.08; letter-spacing: -.04em;
+    border-bottom: 3px solid rgba(255, 255, 255, .6);
+  }
+  .amount:focus-within { border-color: #fff; box-shadow: 0 3px 0 #fff; }
+  .amount input { min-width: 1ch; max-width: 100%; background: none; border: 0; outline: 0; letter-spacing: inherit; }
+  .amount input::placeholder { color: rgba(255, 255, 255, .5); }
+
+  .pick { margin-top: 26px; }
+  .presets { display: flex; gap: 6px; }
+  .presets button {
+    min-width: 50px; height: 44px; padding: 0 8px; border-radius: 4px;
+    font-weight: 700; font-size: 16px; cursor: pointer;
+    background: var(--maroon-deep); border: 1px solid rgba(255, 255, 255, .45);
+  }
+  .presets button:hover { border-color: #fff; }
+  .presets button[aria-pressed="true"] { background: #fff; color: var(--maroon); border-color: #fff; }
+
+  .pitch .error { width: fit-content; padding: 6px 12px; border-radius: 4px; color: var(--error); background: #fff; }
+
+  /* ---------- Details ---------- */
+  .panel { background: #fff; border-radius: 6px; border-top: 6px solid var(--maroon-deep); padding: 28px 30px 30px; box-shadow: 0 16px 44px rgba(50, 10, 5, .22); }
+  .panel h2 { font-size: 25px; font-weight: 900; letter-spacing: -.01em; line-height: 1.2; }
+  .field { margin-top: 16px; }
+  .notice + .field { margin-top: 0; }
+  .field label, legend { display: block; font-size: 16px; font-weight: 700; }
+  .field input { width: 100%; height: 46px; margin-top: 6px; padding: 0 12px; background: #fff; border: 1px solid #948b89; border-radius: 4px; font-size: 17px; }
+  .field input:focus { outline: 2px solid var(--maroon); outline-offset: 1px; border-color: var(--maroon); }
+  .field input[aria-invalid="true"] { border-color: var(--error); }
+  .error { margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--error); }
+  .error:empty { display: none; }
+  .hint { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+
+  fieldset { border: 0; margin-top: 22px; min-width: 0; }
+  .choices { display: grid; grid-template-columns: 1fr 1.2fr; margin-top: 8px; padding: 4px; border-radius: 6px; background: #e6e2e1; }
+  .choices label { position: relative; cursor: pointer; }
+  .choices input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .choices span { display: grid; place-items: center; min-height: 42px; padding: 4px 8px; text-align: center; border-radius: 4px; font-size: 16px; font-weight: 700; }
+  .choices input:checked + span { background: #fff; color: var(--maroon); box-shadow: 0 1px 4px rgba(31, 26, 25, .25); }
+  .choices input:focus-visible + span { outline: 2px solid var(--maroon); outline-offset: 1px; }
+
+  .submit { width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 4px; font-size: 18px; font-weight: 900; color: #fff; background: var(--maroon); cursor: pointer; }
+  .submit:hover { background: var(--maroon-deep); }
+  .submit:disabled { background: #7d7371; cursor: default; }
+  .panel button:focus-visible, .panel a:focus-visible, .log button:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+  .presets button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .notice { margin-bottom: 18px; padding: 12px 14px; border-radius: 4px; background: #f6e3e0; font-size: 15px; line-height: 1.4; }
+  .trap { position: absolute; left: -9999px; }
+
+  .done h2 { font-size: 30px; font-weight: 900; letter-spacing: -.01em; line-height: 1.15; overflow-wrap: anywhere; }
+  .done h2:focus { outline: none; }
+  .done p { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+  .done h3 { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 900; }
+  .pay { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 14px; align-items: center; margin-top: 8px; }
+  .pay .submit { display: grid; place-items: center; margin-top: 0; padding: 8px; text-align: center; text-decoration: none; }
+  .pay .hint { margin-top: 8px; font-size: 15px; }
+  .pay img { display: block; width: 150px; height: auto; }
+  @media (hover: none) { .pay { grid-template-columns: minmax(0, 1fr); margin-top: 14px; } .pay img { display: none; } } /* a phone can't scan itself */
+  .zelle { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 14px 0; border-block: 1px solid var(--line); }
+  .done .zelle p { margin: 0; font-size: 17px; color: var(--ink); }
+  .zelle b { display: block; }
+  .zelle button { min-height: 44px; padding: 0 16px; border: 1px solid var(--maroon); border-radius: 4px; background: none; color: var(--maroon); font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .again { display: block; min-height: 44px; margin: 10px auto -12px; border: 0; background: none; color: var(--maroon); font-size: 16px; font-weight: 700; cursor: pointer; }
+  .zelle button:hover, .again:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- The club ---------- */
+  .club { padding: 80px var(--pad) 88px; background: var(--grey); }
+  /* --r is each photo's width / height. Growing by it keeps every row at one height. */
+  .photos { --row: calc((100vw - 2 * var(--pad)) / 4.1); display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .photos img { display: block; flex: var(--r) 1 calc(var(--r) * var(--row)); min-width: 0; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: 50% 100%; border-radius: 4px; }
+  .credit { margin-top: 10px; font-size: 15px; color: var(--ink-soft); }
+  .club h2 { font-size: clamp(30px, 3vw, 44px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; color: var(--maroon); }
+  .club dl { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(32px, 6vw, 96px); margin-top: 32px; }
+  .club dt { font-size: 20px; font-weight: 900; }
+  .club dd { max-width: 34em; margin-top: 4px; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+  .club a { color: var(--maroon); text-underline-offset: 3px; }
+  .club a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; }
+
+  /* ---------- Donation log: sits under the details, opens over the page below ---------- */
+  .side { min-width: 0; }
+  .log-slot { position: relative; margin-top: 20px; }
+  .log { position: relative; padding: 20px 30px 8px; background: #fff; border-radius: 6px; box-shadow: 0 10px 30px rgba(50, 10, 5, .16); }
+  .log.open { position: absolute; inset: 0 0 auto; box-shadow: 0 24px 70px rgba(50, 10, 5, .38); }
+  .log-head { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: baseline; padding-bottom: 14px; }
+  .log h2 { font-size: 20px; font-weight: 900; line-height: 1.2; }
+  .total { font-size: 34px; font-weight: 900; line-height: 1; letter-spacing: -.02em; color: var(--maroon); }
+  .summary { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+  .log-body { overflow: hidden; }
+  .log.open .log-body { overflow-y: auto; overscroll-behavior: contain; }
+  .rows { list-style: none; }
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: baseline; padding: 11px 2px; border-top: 1px solid var(--line); font-size: 17px; }
+  .rows .who { overflow-wrap: anywhere; }
+  .rows .anon { color: var(--ink-soft); }
+  .rows .sum { min-width: 3.6em; font-weight: 900; text-align: right; }
+  .rows time { font-size: 15px; color: var(--ink-soft); }
+  .rows .new { animation: arrive 1.8s ease-out; }
+  @keyframes arrive { from { background: #f3cfca; } }
+  .log-toggle { display: block; width: 100%; min-height: 46px; background: none; border: 0; border-top: 1px solid var(--line); color: var(--maroon); font-size: 16px; font-weight: 700; cursor: pointer; }
+  .log-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .log:not(.open) .log-toggle::after { content: ""; position: absolute; inset: 0; } /* the whole closed card opens it */
+  footer { padding: 26px var(--pad); font-size: 15px; line-height: 1.5; color: #f1d9d6; background: var(--maroon-deep); }
+  footer p { max-width: 860px; margin-inline: auto; }
+
+  @media (max-width: 1360px) { .sheep { right: calc(var(--pad) + 175px); top: calc(50% - 180px); width: 620px; } }
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 40px var(--pad) 56px; gap: 44px; }
+    .slant { inset: auto 0 0 0; width: auto; height: 420px; clip-path: polygon(0 90px, 100% 0, 100% 100%, 0 100%); }
+    .sheep { left: auto; right: -150px; top: 15px; bottom: auto; width: 520px; }
+    .side { width: 100%; max-width: 560px; }
+  }
+  @media (max-width: 860px) {
+    .club { padding-block: 56px; }
+    .photos { --row: calc((100vw - 2 * var(--pad)) / 2.82); gap: 10px; }
+    .club dl { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  }
+  @media (max-width: 600px) {
+    .sheep { top: 64px; }
+    .amount-top { gap: 8px; white-space: nowrap; }
+    .typable svg { width: 38px; height: 35px; margin-bottom: -20px; }
+    .typable span { font-size: 22px; }
+    .presets { flex-wrap: wrap; gap: 8px; }
+    .presets button { flex: 1 0 21%; padding: 0; }
+    .panel { padding: 24px 20px; }
+    .choices span { font-size: 15px; }
+    .log { padding-inline: 20px; }
+  }
+  /* ---------- Photo intro: added by script, so the page never waits on it without one ---------- */
+  .intro { position: fixed; z-index: 10; inset: 0; overflow: hidden; background: var(--maroon); cursor: pointer; }
+  .intro img {
+    position: absolute; left: 50%; top: 50%;
+    max-width: min(76vw, 700px); max-height: min(62svh, 560px);
+    border: clamp(6px, .8vw, 11px) solid #fff; border-radius: 3px;
+    box-shadow: 0 10px 34px rgba(40, 5, 2, .4);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) { .rows .new { animation: none; } }
+</style>
+</head>
+<body>
+<script>
+/* Photo intro: every club photo lands on a pile, then the pile wipes away along the page's slant.
+   A tap, key or scroll skips it. It doesn't run for people who ask for reduced motion. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return;
+  const STEP = 100, LAND = 160, LOAD_LIMIT = 1800;
+  // file, then where it lands: x and y offset (% of the photo's size), tilt in degrees
+  const SHOTS = [
+    ["meeting", -14, 8, -5], ["tower", 34, -6, 4], ["trip", -26, -9, 3], ["lab", 15, 10, -3],
+    ["nap", -38, 5, -6], ["festival", 12, -10, 5], ["classroom", -12, 9, 2], ["ocean-bowl", 36, 2, -4],
+    ["team", -16, -7, -2], ["physics-olympics", 11, 8, 4], ["science-bowl", 0, 0, -1.5],
+  ];
+  const intro = document.createElement("div");
+  intro.className = "intro";
+  intro.setAttribute("aria-hidden", "true");
+  document.body.append(intro);
+
+  const ready = [];
+  const loads = SHOTS.map(([name, x, y, tilt], i) => {
+    const img = new Image();
+    img.alt = "";
+    img.src = `intro/${name}.jpg`;
+    return img.decode().then(() => { ready[i] = { img, x, y, tilt }; }, () => {});
+  });
+
+  let leaving = false, timer;
+  const skipOn = ["pointerdown", "keydown", "wheel", "touchmove"];
+  const leave = () => {
+    if (leaving) return;
+    leaving = true;
+    clearTimeout(timer);
+    skipOn.forEach((type) => removeEventListener(type, leave));
+    intro.style.pointerEvents = "none";
+    const wipe = intro.animate(
+      { clipPath: ["polygon(0 0, 130% 0, 100% 100%, 0 100%)", "polygon(0 0, 0 0, -30% 100%, -30% 100%)"] },
+      { duration: 500, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" });
+    wipe.onfinish = wipe.oncancel = () => intro.remove();
+  };
+  skipOn.forEach((type) => addEventListener(type, leave, { passive: true }));
+
+  Promise.race([Promise.all(loads), new Promise((done) => setTimeout(done, LOAD_LIMIT))]).then(() => {
+    if (leaving) return;
+    const shots = ready.filter(Boolean);
+    const spread = innerWidth < 700 ? .3 : 1; // keeps the pile on screen on phones
+    if (shots.length < 3) return leave();
+    shots.forEach(({ img, x, y, tilt }, i) => {
+      const at = `translate(${x * spread - 50}%, ${y - 50}%) rotate(${tilt}deg)`;
+      intro.append(img);
+      img.animate(
+        [{ opacity: 0, transform: `${at} scale(1.14)` }, { opacity: 1, offset: .4 }, { opacity: 1, transform: `${at} scale(1)` }],
+        { duration: LAND, delay: i * STEP, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "both" });
+    });
+    timer = setTimeout(leave, shots.length * STEP);
+  });
+})();
+</script>
+<main>
+  <form class="hero" id="form" novalidate>
+    <div class="scene">
+    <!-- Sea sheep (Costasiella kuroshimae), a sea slug -->
+    <svg class="sheep" viewBox="-500 -480 1000 660" aria-hidden="true">
+      <defs>
+        <linearGradient id="leaf1" x2="0" y2="1"><stop offset=".07" stop-color="#d42a5b"/><stop offset=".2" stop-color="#6f9a26"/><stop offset="1" stop-color="#3f6a17"/></linearGradient><linearGradient id="leaf2" x2="0" y2="1"><stop offset=".07" stop-color="#d42a5b"/><stop offset=".2" stop-color="#55801e"/><stop offset="1" stop-color="#2f5412"/></linearGradient><linearGradient id="leaf3" x2="0" y2="1"><stop offset=".07" stop-color="#d42a5b"/><stop offset=".2" stop-color="#40681a"/><stop offset="1" stop-color="#23410e"/></linearGradient>
+        <pattern id="specks" width="15" height="13" patternUnits="userSpaceOnUse"><g fill="#1f3d0a" opacity=".45"><circle cx="3" cy="3" r="1.9"/><circle cx="10.5" cy="6" r="1.6"/><circle cx="5" cy="10" r="1.7"/></g></pattern>
+        <linearGradient id="horn" x2="1"><stop stop-color="#33222f"/><stop offset="1" stop-color="#8d7f8a"/></linearGradient>
+      </defs>
+      <g class="leaves"><g transform="rotate(-106) translate(0 -190)"><path d="M0 0C-27 -21 -53 -73 -46 -134C-39 -180 -19 -209 0 -209S39 -180 46 -134C53 -73 27 -21 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-27 -21 -53 -73 -46 -134C-39 -180 -19 -209 0 -209S39 -180 46 -134C53 -73 27 -21 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-89) translate(0 -190)"><path d="M0 0C-28 -22 -54 -78 -47 -142C-40 -191 -20 -222 0 -222S40 -191 47 -142C54 -78 28 -22 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-28 -22 -54 -78 -47 -142C-40 -191 -20 -222 0 -222S40 -191 47 -142C54 -78 28 -22 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-70) translate(0 -190)"><path d="M0 0C-29 -22 -55 -78 -48 -142C-41 -191 -20 -222 0 -222S41 -191 48 -142C55 -78 29 -22 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-29 -22 -55 -78 -48 -142C-41 -191 -20 -222 0 -222S41 -191 48 -142C55 -78 29 -22 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-50) translate(0 -190)"><path d="M0 0C-29 -26 -56 -89 -49 -163C-42 -219 -21 -255 0 -255S42 -219 49 -163C56 -89 29 -26 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-29 -26 -56 -89 -49 -163C-42 -219 -21 -255 0 -255S42 -219 49 -163C56 -89 29 -26 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-36) translate(0 -190)"><path d="M0 0C-30 -26 -57 -91 -50 -166C-43 -224 -21 -260 0 -260S43 -224 50 -166C57 -91 30 -26 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-30 -26 -57 -91 -50 -166C-43 -224 -21 -260 0 -260S43 -224 50 -166C57 -91 30 -26 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-19) translate(0 -190)"><path d="M0 0C-31 -26 -59 -92 -51 -168C-44 -225 -21 -262 0 -262S44 -225 51 -168C59 -92 31 -26 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-31 -26 -59 -92 -51 -168C-44 -225 -21 -262 0 -262S44 -225 51 -168C59 -92 31 -26 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-2) translate(0 -190)"><path d="M0 0C-31 -26 -60 -91 -52 -166C-45 -223 -22 -259 0 -259S45 -223 52 -166C60 -91 31 -26 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-31 -26 -60 -91 -52 -166C-45 -223 -22 -259 0 -259S45 -223 52 -166C60 -91 31 -26 0 0Z" fill="url(#specks)"/></g><g transform="rotate(20) translate(0 -190)"><path d="M0 0C-31 -25 -59 -88 -51 -161C-44 -217 -21 -252 0 -252S44 -217 51 -161C59 -88 31 -25 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-31 -25 -59 -88 -51 -161C-44 -217 -21 -252 0 -252S44 -217 51 -161C59 -88 31 -25 0 0Z" fill="url(#specks)"/></g><g transform="rotate(37) translate(0 -190)"><path d="M0 0C-30 -26 -57 -92 -50 -168C-43 -225 -21 -262 0 -262S43 -225 50 -168C57 -92 30 -26 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-30 -26 -57 -92 -50 -168C-43 -225 -21 -262 0 -262S43 -225 50 -168C57 -92 30 -26 0 0Z" fill="url(#specks)"/></g><g transform="rotate(50) translate(0 -190)"><path d="M0 0C-29 -25 -56 -88 -49 -161C-42 -217 -21 -252 0 -252S42 -217 49 -161C56 -88 29 -25 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-29 -25 -56 -88 -49 -161C-42 -217 -21 -252 0 -252S42 -217 49 -161C56 -88 29 -25 0 0Z" fill="url(#specks)"/></g><g transform="rotate(70) translate(0 -190)"><path d="M0 0C-29 -23 -55 -80 -48 -146C-41 -197 -20 -229 0 -229S41 -197 48 -146C55 -80 29 -23 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-29 -23 -55 -80 -48 -146C-41 -197 -20 -229 0 -229S41 -197 48 -146C55 -80 29 -23 0 0Z" fill="url(#specks)"/></g><g transform="rotate(89) translate(0 -190)"><path d="M0 0C-28 -23 -54 -81 -47 -148C-40 -199 -20 -231 0 -231S40 -199 47 -148C54 -81 28 -23 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-28 -23 -54 -81 -47 -148C-40 -199 -20 -231 0 -231S40 -199 47 -148C54 -81 28 -23 0 0Z" fill="url(#specks)"/></g><g transform="rotate(102) translate(0 -190)"><path d="M0 0C-27 -23 -53 -79 -46 -145C-39 -194 -19 -226 0 -226S39 -194 46 -145C53 -79 27 -23 0 0Z" fill="url(#leaf3)"/><path class="edge" d="M0 0C-27 -23 -53 -79 -46 -145C-39 -194 -19 -226 0 -226S39 -194 46 -145C53 -79 27 -23 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-107) translate(0 -120)"><path d="M0 0C-25 -19 -49 -67 -42 -122C-36 -164 -18 -190 0 -190S36 -164 42 -122C49 -67 25 -19 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-25 -19 -49 -67 -42 -122C-36 -164 -18 -190 0 -190S36 -164 42 -122C49 -67 25 -19 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-90) translate(0 -120)"><path d="M0 0C-26 -20 -50 -69 -43 -126C-37 -169 -18 -197 0 -197S37 -169 43 -126C50 -69 26 -20 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-26 -20 -50 -69 -43 -126C-37 -169 -18 -197 0 -197S37 -169 43 -126C50 -69 26 -20 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-71) translate(0 -120)"><path d="M0 0C-27 -20 -51 -72 -44 -131C-38 -176 -19 -204 0 -204S38 -176 44 -131C51 -72 27 -20 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-27 -20 -51 -72 -44 -131C-38 -176 -19 -204 0 -204S38 -176 44 -131C51 -72 27 -20 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-47) translate(0 -120)"><path d="M0 0C-27 -22 -52 -79 -45 -144C-39 -193 -19 -225 0 -225S39 -193 45 -144C52 -79 27 -22 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-27 -22 -52 -79 -45 -144C-39 -193 -19 -225 0 -225S39 -193 45 -144C52 -79 27 -22 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-31) translate(0 -120)"><path d="M0 0C-28 -22 -53 -78 -46 -143C-40 -192 -20 -223 0 -223S40 -192 46 -143C53 -78 28 -22 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-28 -22 -53 -78 -46 -143C-40 -192 -20 -223 0 -223S40 -192 46 -143C53 -78 28 -22 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-9) translate(0 -120)"><path d="M0 0C-28 -24 -55 -85 -47 -155C-41 -208 -20 -242 0 -242S41 -208 47 -155C55 -85 28 -24 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-28 -24 -55 -85 -47 -155C-41 -208 -20 -242 0 -242S41 -208 47 -155C55 -85 28 -24 0 0Z" fill="url(#specks)"/></g><g transform="rotate(12) translate(0 -120)"><path d="M0 0C-28 -24 -55 -84 -47 -154C-41 -208 -20 -241 0 -241S41 -208 47 -154C55 -84 28 -24 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-28 -24 -55 -84 -47 -154C-41 -208 -20 -241 0 -241S41 -208 47 -154C55 -84 28 -24 0 0Z" fill="url(#specks)"/></g><g transform="rotate(29) translate(0 -120)"><path d="M0 0C-28 -22 -53 -78 -46 -142C-40 -191 -20 -222 0 -222S40 -191 46 -142C53 -78 28 -22 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-28 -22 -53 -78 -46 -142C-40 -191 -20 -222 0 -222S40 -191 46 -142C53 -78 28 -22 0 0Z" fill="url(#specks)"/></g><g transform="rotate(49) translate(0 -120)"><path d="M0 0C-27 -22 -52 -76 -45 -138C-39 -186 -19 -216 0 -216S39 -186 45 -138C52 -76 27 -22 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-27 -22 -52 -76 -45 -138C-39 -186 -19 -216 0 -216S39 -186 45 -138C52 -76 27 -22 0 0Z" fill="url(#specks)"/></g><g transform="rotate(68) translate(0 -120)"><path d="M0 0C-27 -20 -51 -69 -44 -126C-38 -169 -19 -197 0 -197S38 -169 44 -126C51 -69 27 -20 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-27 -20 -51 -69 -44 -126C-38 -169 -19 -197 0 -197S38 -169 44 -126C51 -69 27 -20 0 0Z" fill="url(#specks)"/></g><g transform="rotate(86) translate(0 -120)"><path d="M0 0C-26 -20 -50 -71 -43 -131C-37 -175 -18 -204 0 -204S37 -175 43 -131C50 -71 26 -20 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-26 -20 -50 -71 -43 -131C-37 -175 -18 -204 0 -204S37 -175 43 -131C50 -71 26 -20 0 0Z" fill="url(#specks)"/></g><g transform="rotate(109) translate(0 -120)"><path d="M0 0C-25 -18 -49 -62 -42 -114C-36 -153 -18 -178 0 -178S36 -153 42 -114C49 -62 25 -18 0 0Z" fill="url(#leaf2)"/><path class="edge" d="M0 0C-25 -18 -49 -62 -42 -114C-36 -153 -18 -178 0 -178S36 -153 42 -114C49 -62 25 -18 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-112) translate(0 -62)"><path d="M0 0C-22 -16 -43 -55 -37 -100C-32 -134 -16 -156 0 -156S32 -134 37 -100C43 -55 22 -16 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-22 -16 -43 -55 -37 -100C-32 -134 -16 -156 0 -156S32 -134 37 -100C43 -55 22 -16 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-91) translate(0 -62)"><path d="M0 0C-23 -17 -44 -59 -38 -107C-33 -144 -16 -167 0 -167S33 -144 38 -107C44 -59 23 -17 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-23 -17 -44 -59 -38 -107C-33 -144 -16 -167 0 -167S33 -144 38 -107C44 -59 23 -17 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-69) translate(0 -62)"><path d="M0 0C-23 -19 -45 -65 -39 -119C-34 -160 -16 -187 0 -187S34 -160 39 -119C45 -65 23 -19 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-23 -19 -45 -65 -39 -119C-34 -160 -16 -187 0 -187S34 -160 39 -119C45 -65 23 -19 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-47) translate(0 -62)"><path d="M0 0C-24 -18 -46 -64 -40 -117C-34 -157 -17 -182 0 -182S34 -157 40 -117C46 -64 24 -18 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-24 -18 -46 -64 -40 -117C-34 -157 -17 -182 0 -182S34 -157 40 -117C46 -64 24 -18 0 0Z" fill="url(#specks)"/></g><g transform="rotate(-24) translate(0 -62)"><path d="M0 0C-25 -20 -47 -68 -41 -125C-35 -168 -17 -195 0 -195S35 -168 41 -125C47 -68 25 -20 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-25 -20 -47 -68 -41 -125C-35 -168 -17 -195 0 -195S35 -168 41 -125C47 -68 25 -20 0 0Z" fill="url(#specks)"/></g><g transform="rotate(1) translate(0 -62)"><path d="M0 0C-25 -20 -48 -69 -42 -126C-36 -169 -18 -197 0 -197S36 -169 42 -126C48 -69 25 -20 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-25 -20 -48 -69 -42 -126C-36 -169 -18 -197 0 -197S36 -169 42 -126C48 -69 25 -20 0 0Z" fill="url(#specks)"/></g><g transform="rotate(23) translate(0 -62)"><path d="M0 0C-25 -19 -47 -66 -41 -120C-35 -162 -17 -188 0 -188S35 -162 41 -120C47 -66 25 -19 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-25 -19 -47 -66 -41 -120C-35 -162 -17 -188 0 -188S35 -162 41 -120C47 -66 25 -19 0 0Z" fill="url(#specks)"/></g><g transform="rotate(42) translate(0 -62)"><path d="M0 0C-24 -19 -46 -68 -40 -123C-34 -166 -17 -193 0 -193S34 -166 40 -123C46 -68 24 -19 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-24 -19 -46 -68 -40 -123C-34 -166 -17 -193 0 -193S34 -166 40 -123C46 -68 24 -19 0 0Z" fill="url(#specks)"/></g><g transform="rotate(66) translate(0 -62)"><path d="M0 0C-23 -17 -45 -58 -39 -107C-34 -143 -16 -167 0 -167S34 -143 39 -107C45 -58 23 -17 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-23 -17 -45 -58 -39 -107C-34 -143 -16 -167 0 -167S34 -143 39 -107C45 -58 23 -17 0 0Z" fill="url(#specks)"/></g><g transform="rotate(90) translate(0 -62)"><path d="M0 0C-23 -17 -44 -61 -38 -111C-33 -149 -16 -173 0 -173S33 -149 38 -111C44 -61 23 -17 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-23 -17 -44 -61 -38 -111C-33 -149 -16 -173 0 -173S33 -149 38 -111C44 -61 23 -17 0 0Z" fill="url(#specks)"/></g><g transform="rotate(111) translate(0 -62)"><path d="M0 0C-22 -15 -43 -54 -37 -99C-32 -133 -16 -155 0 -155S32 -133 37 -99C43 -54 22 -15 0 0Z" fill="url(#leaf1)"/><path class="edge" d="M0 0C-22 -15 -43 -54 -37 -99C-32 -133 -16 -155 0 -155S32 -133 37 -99C43 -54 22 -15 0 0Z" fill="url(#specks)"/></g></g>
+      <path fill="#e9efcf" d="M-52 -58C-40 -88 40 -88 52 -58C72 -30 76 60 84 120C88 146 66 152 44 146C20 140-20 140-44 146C-66 152-88 146-84 120C-76 60-72 -30-52 -58Z"/>
+      <path id="hornpath" fill="url(#horn)" d="M-46 -18C-120 -14-190 -44-262 -112C-272 -122-284 -112-278 -100C-226 -10-140 38-56 28C-34 24-28 -16-46 -18Z"/>
+      <use href="#hornpath" transform="scale(-1 1)"/>
+      <circle cx="-12" cy="12" r="9" fill="#17110f"/><circle cx="12" cy="12" r="9" fill="#17110f"/><circle cx="-9" cy="9" r="2.5" fill="#fff"/><circle cx="15" cy="9" r="2.5" fill="#fff"/>
+      <ellipse cx="-52" cy="106" rx="16" ry="23" fill="#e2476f"/><ellipse cx="52" cy="106" rx="16" ry="23" fill="#e2476f"/>
+    </svg>
+    <div class="slant"></div>
+    </div>
+
+    <div class="pitch">
+      <h1>Donate to the E.O.&nbsp;Smith Science&nbsp;Club</h1>
+      <p class="secret">Don't tell Dr. Granger. It's a surprise!</p>
+      <div class="amount-top">
+        <label for="amount">I'm donating</label>
+        <label class="typable" for="amount">
+          <svg viewBox="0 0 54 50" aria-hidden="true"><path d="M50 9C34 3 15 13 14 42M4 31C8 35 12 39 14 44C17 38 21 34 27 31"/></svg>
+          <span>Type any amount!</span>
+        </label>
+      </div>
+      <div class="amount">
+        <span aria-hidden="true">$</span>
+        <input id="amount" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="0" value="25" aria-describedby="amount-error" />
+      </div>
+      <p class="error" id="amount-error"></p>
+      <div class="pick">
+      <div class="presets" role="group" aria-label="Common amounts">
+        <button type="button" data-amount="10">$10</button>
+        <button type="button" data-amount="25">$25</button>
+        <button type="button" data-amount="50">$50</button>
+        <button type="button" data-amount="100">$100</button>
+        <button type="button" data-amount="250">$250</button>
+        <button type="button" data-amount="500">$500</button>
+        <button type="button" data-amount="1000">$1,000</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="side">
+    <div class="panel">
+      <div id="entry">
+        <p class="notice" id="notice" hidden></p>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" autocomplete="name" maxlength="80" aria-describedby="name-error" />
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" maxlength="160" aria-describedby="email-error" />
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-error" />
+          <p class="error" id="phone-error"></p>
+        </div>
+        <label class="trap" aria-hidden="true">Leave this empty <input id="company" tabindex="-1" autocomplete="off" /></label>
+
+        <fieldset>
+          <legend>Show on the public list</legend>
+          <div class="choices">
+            <label><input type="radio" name="listing" value="amount" checked /><span>Amount only</span></label>
+            <label><input type="radio" name="listing" value="public" /><span>Name and amount</span></label>
+          </div>
+        </fieldset>
+
+        <button class="submit" id="submit">Log donation</button>
+        <p class="error" id="form-error" role="alert"></p>
+        <p class="hint">This doesn't charge you. You'll pay next, by Venmo or Zelle.</p>
+      </div>
+
+      <div class="done" id="done" hidden>
+        <h2 id="done-title" tabindex="-1"></h2>
+        <p id="done-text"></p>
+        <h3 id="pay-title"></h3>
+        <div class="pay">
+          <div>
+            <a class="submit" id="venmo" target="_blank" rel="noopener"></a>
+            <p class="hint">@Yafee_Khan on Venmo</p>
+          </div>
+          <img src="venmo-qr.png" width="480" height="480" alt="Venmo QR code for @Yafee_Khan" />
+        </div>
+        <div class="zelle">
+          <p><b>Zelle</b><span id="zelle-number">959-929-2482</span></p>
+          <button type="button" id="copy-zelle">Copy number</button>
+        </div>
+        <button type="button" class="again" id="again">Log another donation</button>
+      </div>
+    </div>
+
+    <div class="log-slot" id="log-slot">
+      <section class="log" id="log" aria-labelledby="log-title">
+        <div class="log-head">
+          <h2 id="log-title">Donations so far</h2>
+          <p class="total" id="total"></p>
+          <p class="summary" id="summary" aria-live="polite">Loading donations…</p>
+        </div>
+        <div class="log-body" id="log-body"><ol class="rows" id="rows"></ol></div>
+        <button type="button" class="log-toggle" id="log-toggle" aria-expanded="false" aria-controls="log-body" hidden></button>
+      </section>
+    </div>
+    </div>
+  </form>
+
+  <section class="club" aria-labelledby="club-title">
+    <h2 id="club-title">What the club does</h2>
+    <div class="photos">
+      <img style="--r: 1.45" src="science-bowl.jpg" width="1300" height="975" loading="lazy" alt="Five students and an adult wearing medals, holding a trophy and a National Science Bowl banner" />
+      <img style="--r: .75" src="ocean-bowl.jpg" width="825" height="1100" loading="lazy" alt="Four students and an adult at the 2025 Quahog Bowl, in front of a UConn Avery Point banner" />
+      <img style="--r: 1.5" src="physics-olympics.jpg" width="1300" height="975" loading="lazy" alt="Four students wearing medals and holding Yale Physics Olympics frisbees outside Yale's Sloane Physics Laboratory" />
+      <img style="--r: .75; object-position: 50% 45%" src="tower.jpg" width="732" height="1300" loading="lazy" alt="A student load-testing a tall wooden tower with a hanging bucket" />
+      <img style="--r: 1.33" src="festival.jpg" width="638" height="480" loading="lazy" alt="Science Club students in orange shirts showing visitors an activity at their festival booth" />
+      <img style="--r: 1.33" src="lab.jpg" width="1024" height="768" loading="lazy" alt="Students in orange E.O. Smith Science Club shirts working at a lab bench" />
+      <img style="--r: 1.11" src="trip.jpg" width="1200" height="1200" loading="lazy" alt="Students smiling and giving thumbs up beside a bronze tortoise statue" />
+      <img style="--r: 1.33" src="classroom.jpg" width="1300" height="975" loading="lazy" alt="Students waiting in a classroom with a chalkboard" />
+      <img style="--r: .75" src="nap.jpg" width="900" height="1200" loading="lazy" alt="A student asleep on a backpack in an auditorium" />
+      <img style="--r: 1.5" src="meeting.jpg" width="1300" height="975" loading="lazy" alt="Students sharing pizza and cake in a science classroom" />
+      <img style="--r: 1.33" src="team.jpg" width="1300" height="975" loading="lazy" alt="Five students in neckties at a lab bench" />
+    </div>
+    <p class="credit">Quahog Bowl team photo courtesy of the Quahog Bowl.</p>
+      <dl>
+        <div>
+          <dt>Science Bowl</dt>
+          <dd>Won the regional at UConn in <a href="https://today.uconn.edu/2007/03/2007-science-bowl-wit-vs-weather/">2006, 2007</a> and <a href="https://today.uconn.edu/2015/03/hundreds-compete-in-10th-annual-science-bowl/">2015</a>, earning a place at the National Science Bowl in Washington, DC.</dd>
+        </div>
+        <div>
+          <dt>National Ocean Sciences Bowl</dt>
+          <dd>Won the <a href="https://nosb.org/2025-regional-bowl-winners/">2025 Quahog Bowl</a>, the regional round.</dd>
+        </div>
+        <div>
+          <dt>Science Olympiad</dt>
+          <dd>Finished in the <a href="https://www.duosmium.org/results/schools/e/">top ten in Connecticut</a> every year from 2022 to 2026, with a best of 3rd in 2022.</dd>
+        </div>
+        <div>
+          <dt>Yale Physics Olympics</dt>
+          <dd>Students came home with medals and a stack of prize frisbees.</dd>
+        </div>
+        <div>
+          <dt>Celebrate Mansfield</dt>
+          <dd>Runs a booth at the <a href="https://www.downtownstorrsfestival.org/activities">town festival</a>. In 2022, families <a href="https://dailycampus.com/2022/09/26/mansfield-celebrates-the-beginning-of-autumn/">built solar vehicles</a> there.</dd>
+        </div>
+      </dl>
+  </section>
+
+</main>
+<footer><p>The E.O. Smith Science Club keeps your contact details with your donation record. This page is hosted by Yafee Khan.</p></footer>
+
+<script>
+  // Paste the Google Apps Script web app URL here (see scripts/eos-donations/README.md).
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzTWF4Ne6UNMLqdSgElfyh6ALAu_-0KVGrIMS_KFCBmMecRZ203BUnFNid7f0T6MmjM/exec";
+
+  // With no ENDPOINT, a local copy saves to this browser so the page can be tried.
+  // A deployed copy with no ENDPOINT keeps the form closed.
+  const isLocal = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+  const PREVIEW = !ENDPOINT && isLocal;
+  const MAX = 100000, RECENT = 2;
+  const $ = id => document.getElementById(id);
+  const form = $("form"), amount = $("amount");
+  const listing = () => form.elements.listing.value;
+  const money = n => new Intl.NumberFormat("en-US", {
+    style: "currency", currency: "USD", minimumFractionDigits: n % 1 ? 2 : 0
+  }).format(n);
+
+  function readAmount() {
+    const raw = amount.value.trim().replace(/,/g, "");
+    return /^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(raw) ? Number(raw) : NaN;
+  }
+
+  /* ---------- Amount ---------- */
+  const ruler = document.createElement("canvas").getContext("2d");
+  function render() {
+    ruler.font = '900 100px Lato, system-ui, sans-serif';
+    const n = readAmount(), ok = n > 0 && n <= MAX;
+    // Size the field to its digits, and shrink the type when a long amount would overflow.
+    const text = amount.value || "0";
+    const em = ruler.measureText(text).width / 100 - 0.04 * text.length + 0.08;
+    amount.style.width = em + "em";
+    // On phones the amount also stays clear of the sheep's face.
+    amount.parentElement.style.setProperty("--fit", document.querySelector(".pitch").clientWidth * (innerWidth <= 600 ? .6 : 1) / (em + 0.65));
+    document.querySelectorAll("[data-amount]").forEach(b =>
+      b.setAttribute("aria-pressed", Number(b.dataset.amount) === n));
+    if (!$("submit").disabled) $("submit").textContent = ok ? `Log ${money(n)} donation` : "Log donation";
+  }
+  amount.addEventListener("input", () => { amount.value = amount.value.replace(/[^\d.,]/g, ""); });
+  form.addEventListener("input", e => { if (e.target.id) setError(e.target.id, ""); render(); });
+  document.querySelectorAll("[data-amount]").forEach(b => b.addEventListener("click", () => {
+    amount.value = b.dataset.amount; setError("amount", ""); render();
+  }));
+
+  addEventListener("resize", render);
+
+  /* ---------- Storage ---------- */
+  const STORE = "eos-preview-donations";
+  const local = () => JSON.parse(localStorage.getItem(STORE) || "[]");
+  const request = async options => {
+    const res = await fetch(ENDPOINT, { ...options, signal: AbortSignal.timeout(25000) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  };
+  async function load() {
+    if (PREVIEW) return local();
+    const data = await request();
+    if (!data.ok) throw new Error(data.error);
+    return data.entries;
+  }
+  async function save(d) {
+    // A plain-text body avoids a CORS preflight, which Apps Script can't answer.
+    if (!PREVIEW) return request({ method: "POST", body: JSON.stringify(d) });
+    const entry = { name: d.listing === "public" ? d.name : null, amount: d.amount, date: new Date().toISOString() };
+    localStorage.setItem(STORE, JSON.stringify([entry, ...local()]));
+    return { ok: true, entry };
+  }
+
+  /* ---------- Public list ---------- */
+  let entries = [], open = false;
+  function renderList(highlight) {
+    const total = entries.reduce((sum, e) => sum + Math.round(e.amount * 100), 0) / 100;
+    $("total").textContent = money(total);
+    $("summary").textContent = entries.length
+      ? `From ${entries.length} ${entries.length === 1 ? "donation" : "donations"}`
+      : "No donations yet. Yours can be the first.";
+    $("rows").replaceChildren(...(open ? entries : entries.slice(0, RECENT)).map((e, i) => {
+      const li = document.createElement("li");
+      const add = (tag, cls, text) => {
+        const el = document.createElement(tag); el.className = cls; el.textContent = text; li.append(el); return el;
+      };
+      add("span", e.name ? "who" : "who anon", e.name || "Anonymous");
+      add("span", "sum", money(e.amount));
+      const d = new Date(e.date);
+      add("time", "", d.toLocaleDateString("en-US", {
+        month: "short", day: "numeric", ...(d.getFullYear() !== new Date().getFullYear() && { year: "numeric" })
+      })).dateTime = e.date;
+      if (highlight && i === 0) li.classList.add("new");
+      return li;
+    }));
+    $("log-toggle").hidden = entries.length <= RECENT;
+    $("log-toggle").textContent = open ? "Close" : `Show all ${entries.length} donations`;
+  }
+  function toggleLog(next) {
+    if (next === open) return;
+    const log = $("log"), slot = $("log-slot"), body = $("log-body"), from = body.offsetHeight;
+    body.getAnimations().forEach(a => a.cancel());
+    const slide = to => body.animate({ height: [from + "px", to + "px"] }, {
+      duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320, easing: "cubic-bezier(.2, .8, .2, 1)"
+    });
+    open = next;
+    $("log-toggle").setAttribute("aria-expanded", open);
+    if (open) {
+      // Hold the closed card's space so the page below stays put while the log covers it.
+      if (!slot.style.height) slot.style.height = log.offsetHeight + "px";
+      log.classList.add("open");
+      renderList();
+      const room = Math.max(260, innerHeight - 40 - (log.offsetHeight - body.offsetHeight));
+      body.style.maxHeight = room + "px";
+      slide(body.offsetHeight).onfinish = () => log.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } else {
+      body.scrollTop = 0;
+      const recent = [...$("rows").children].slice(0, RECENT).reduce((h, li) => h + li.offsetHeight, 0);
+      $("log-toggle").textContent = `Show all ${entries.length} donations`;
+      slide(recent).onfinish = () => {
+        log.classList.remove("open"); slot.style.height = body.style.maxHeight = "";
+        renderList();
+      };
+    }
+  }
+  $("log-toggle").addEventListener("click", () => toggleLog(!open));
+  addEventListener("keydown", e => { if (e.key === "Escape" && open) { toggleLog(false); $("log-toggle").focus(); } });
+  document.addEventListener("click", e => { if (open && !e.composedPath().includes($("log"))) toggleLog(false); });
+  async function refresh(highlight) {
+    try { entries = await load(); renderList(highlight); }
+    catch { $("summary").textContent = "The donation list didn't load. Refresh the page to try again."; }
+  }
+
+  /* ---------- Submit ---------- */
+  function setError(id, text) {
+    const el = $(id + "-error");
+    if (!el) return;
+    el.textContent = text;
+    text ? $(id).setAttribute("aria-invalid", "true") : $(id).removeAttribute("aria-invalid");
+  }
+  function validate() {
+    const n = readAmount(), digits = $("phone").value.replace(/\D/g, "").length;
+    const errors = {
+      amount: !(n > 0) ? "Enter an amount, like 25 or 25.50." : n > MAX ? `Enter ${money(MAX)} or less.` : "",
+      name: $("name").value.trim() ? "" : "Enter your name.",
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim()) ? "" : "Enter an email address, like name@example.com.",
+      phone: digits >= 7 && digits <= 15 ? "" : "Enter a phone number with area code."
+    };
+    Object.entries(errors).forEach(([id, text]) => setError(id, text));
+    const first = Object.keys(errors).find(id => errors[id]);
+    if (first) $(first).focus();
+    return !first;
+  }
+
+  // The same id is resent on a retry, so a donation is never logged twice.
+  const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+  let id = newId();
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("submit").disabled) return;
+    $("form-error").textContent = "";
+    if (!validate()) return;
+    const d = {
+      id, amount: readAmount(), name: $("name").value.trim(), email: $("email").value.trim(),
+      phone: $("phone").value.trim(), listing: listing(), company: $("company").value
+    };
+    $("submit").disabled = true; $("submit").textContent = "Logging…";
+    let result;
+    try { result = await save(d); }
+    catch { result = { error: "The donation couldn't be confirmed. Check your connection and try again; it won't be logged twice." }; }
+    $("submit").disabled = false; render();
+    if (!result.ok) { $("form-error").textContent = result.error || "The donation wasn't logged. Try again."; return; }
+
+    id = newId();
+    $("done-title").textContent = `${money(d.amount)} logged. Thank you, ${d.name.split(/\s+/)[0]}.`;
+    $("done-text").textContent = d.listing === "public"
+      ? `It's on the public list as ${d.name}.` : "It's on the public list without your name.";
+    $("pay-title").textContent = `Now send your ${money(d.amount)} to Yafee Khan`;
+    $("venmo").textContent = `Pay ${money(d.amount)} with Venmo`;
+    // "private" keeps the payment off Venmo's public feed.
+    $("venmo").href = "https://venmo.com/Yafee_Khan?" + new URLSearchParams({
+      txn: "pay", audience: "private", amount: d.amount.toFixed(2), note: "E.O. Smith Science Club donation"
+    }).toString().replace(/\+/g, "%20");
+    $("copy-zelle").textContent = "Copy number";
+    $("entry").hidden = true; $("done").hidden = false; $("done-title").focus();
+    refresh(true);
+  });
+  $("copy-zelle").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("zelle-number").textContent); $("copy-zelle").textContent = "Copied"; }
+    catch { getSelection().selectAllChildren($("zelle-number")); $("copy-zelle").textContent = "Selected"; }
+  });
+  $("again").addEventListener("click", () => {
+    // Clear everything: the next donor may be someone else on the same device.
+    form.reset(); render();
+    $("done").hidden = true; $("entry").hidden = false; amount.focus(); amount.select();
+  });
+
+  /* ---------- Start ---------- */
+  render();
+  document.fonts?.ready.then(render);
+  if (ENDPOINT || PREVIEW) refresh();
+  if (PREVIEW) {
+    $("notice").textContent = "Preview: donations are saved only in this browser until the club's sheet is connected.";
+    $("notice").hidden = false;
+  } else if (!ENDPOINT) {
+    $("notice").textContent = "Donation logging isn't open yet. Check back soon.";
+    $("notice").hidden = false;
+    $("submit").disabled = true; $("submit").textContent = "Not open yet";
+    $("log-slot").hidden = true;
+  }
+</script>
+</body>
+</html>
